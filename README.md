@@ -10,5 +10,5 @@ Airdrop: FSKTM Campus Water Refill and Maintenance App (WIA2007 Group 7, Univers
 | Yuda Sulthan Kamal | 24212069 | Software architecture | Pending |
 | Muhammad Aulia Zulfadhli Sjamsudin | 24222534 | Backend and Database developer | Pending |
 | Zareef Nabil Haider | 24206189 | Frontend developer | Pending |
-| Soo Kang Shi | 25005517 | Tester and Documentation | Pending |
+| Soo Kang Shi | 25005517 | Tester and Documentation | [@sookangshi-sketch](https://github.com/sookangshi-sketch) |
 | Thet Htun Oakar | 24209805 | System architecture / Developer | Pending |
