@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mapFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="my.edu.um.fsktm.airdrop.ui.auth.LoginFragment"
+        android:label="Login" />
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="my.edu.um.fsktm.airdrop.ui.map.MapFragment"
+        android:label="Map" />
+
+    <fragment
+        android:id="@+id/impactFragment"
+        android:name="my.edu.um.fsktm.airdrop.ui.impact.ImpactFragment"
+        android:label="Impact" />
+
+    <fragment
+        android:id="@+id/reportFragment"
+        android:name="my.edu.um.fsktm.airdrop.ui.report.ReportFragment"
+        android:label="Report" />
+
+    <fragment
+        android:id="@+id/adminDashboardFragment"
+        android:name="my.edu.um.fsktm.airdrop.ui.admin.AdminDashboardFragment"
+        android:label="Admin" />
+</navigation>

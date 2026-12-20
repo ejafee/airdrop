@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Airdrop</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_impact">Impact</string>
+    <string name="nav_report">Report</string>
+    <string name="nav_admin">Admin</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Airdrop" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_blue</item>
+        <item name="colorOnPrimary">@color/surface_white</item>
+        <item name="colorSurface">@color/surface_white</item>
+        <item name="android:colorBackground">@color/canvas_bg</item>
+        <item name="android:statusBarColor">@color/sky_gradient_start</item>
+    </style>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_blue">#0060A9</color>
+    <color name="sky_gradient_start">#4DA3FF</color>
+    <color name="sky_gradient_mid">#A8D5FF</color>
+    <color name="sky_gradient_end">#FFFFFF</color>
+    <color name="deep_navy">#001C38</color>
+    <color name="navy_secondary">#003866</color>
+    <color name="canvas_bg">#F6F9FC</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="pill_surface_soft">#EBF4FF</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_muted">#64748B</color>
+    <color name="status_working">#15803D</color>
+    <color name="status_maintenance">#B45309</color>
+    <color name="status_empty">#B91C1C</color>
+    <color name="status_working_bg">#DCFCE7</color>
+    <color name="status_maintenance_bg">#FEF3C7</color>
+    <color name="status_empty_bg">#FEE2E2</color>
+</resources>
