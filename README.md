@@ -7,7 +7,7 @@ Airdrop: FSKTM Campus Water Refill and Maintenance App (WIA2007 Group 7, Univers
 | Member | Matric | Role | GitHub |
 | --- | --- | --- | --- |
 | Muhammad Faeyza Ashira | 24226508 | Group leader, Project manager | [@ejafee](https://github.com/ejafee) |
-| Yuda Sulthan Kamal | 24212069 | Software architecture | Pending |
+| Yuda Sulthan Kamal | 24212069 | Software architecture | [@YudaSK](https://github.com/YudaSK) |
 | Muhammad Aulia Zulfadhli Sjamsudin | 24222534 | Backend and Database developer | Pending |
 | Zareef Nabil Haider | 24206189 | Frontend developer | Pending |
 | Soo Kang Shi | 25005517 | Tester and Documentation | [@sookangshi-sketch](https://github.com/sookangshi-sketch) |
