@@ -28,7 +28,7 @@ import my.edu.um.fsktm.airdrop.R;
 import my.edu.um.fsktm.airdrop.model.DispenserEntity;
 import my.edu.um.fsktm.airdrop.ui.report.ReportViewModel.Mode;
 
-/** Report Fault / Add Dispenser screen (FR 1.4, FR 2.1). */
+/** Report Fault / Add Dispenser screen (FR 1.4, FR 2.1, FR 2.2, FR 2.3). */
 public class ReportFragment extends Fragment {
 
     private static final List<String> FACULTIES =
@@ -106,6 +106,7 @@ public class ReportFragment extends Fragment {
         setUpCategories(view);
         setUpPhoto(view);
         setUpModes(view);
+        setUpTracker(view);
         setUpSending(view);
     }
 
@@ -184,6 +185,12 @@ public class ReportFragment extends Fragment {
                     ? "Add a photo for your own record (optional)" : "Upload Verification Photo (required)");
             sendButton.setText(fault ? "Send to UM Helpdesk" : "Submit New Dispenser Pin");
         });
+    }
+
+    private void setUpTracker(View view) {
+        HelpdeskTracker tracker = new HelpdeskTracker(view.findViewById(R.id.layoutHelpdeskTracker));
+        viewModel.getTrackedTicket().observe(getViewLifecycleOwner(), ticket ->
+                tracker.show(ticket, ticket == null ? null : viewModel.photoOf(ticket)));
     }
 
     private void setUpSending(View view) {

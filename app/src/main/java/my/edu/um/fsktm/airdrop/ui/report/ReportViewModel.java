@@ -1,6 +1,8 @@
 package my.edu.um.fsktm.airdrop.ui.report;
 
 import android.app.Application;
+import android.content.Context;
+import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
@@ -15,10 +17,11 @@ import my.edu.um.fsktm.airdrop.data.repository.DispenserRepository;
 import my.edu.um.fsktm.airdrop.data.repository.TicketRepository;
 import my.edu.um.fsktm.airdrop.model.DispenserEntity;
 import my.edu.um.fsktm.airdrop.model.DispenserRequestEntity;
+import my.edu.um.fsktm.airdrop.model.MergeResult;
 import my.edu.um.fsktm.airdrop.model.ReportTicketEntity;
 import my.edu.um.fsktm.airdrop.model.UserProfileEntity;
 
-/** Holds the report being written and sends it (FR 1.4, FR 2.1). */
+/** Holds the report being written and sends it (FR 1.4, FR 2.1, FR 2.2, FR 2.3). */
 public class ReportViewModel extends AndroidViewModel {
 
     public enum Mode { FAULT, ADD_DISPENSER }
@@ -43,11 +46,17 @@ public class ReportViewModel extends AndroidViewModel {
     private static final String BY_GPS = "gps";
     private static final String BY_USER = "user";
 
+    private static final String LAST_TICKET = "last_ticket_";
+    private static final String LAST_PHOTO = "last_photo_";
+
     // Survives rotation, and also Android closing the app while the camera is open.
     private final SavedStateHandle state;
+    private final SharedPreferences memory;
     private final TicketRepository ticketRepository;
     private final DispenserRepository dispenserRepository;
     private final LiveData<UserProfileEntity> user;
+    private final LiveData<List<ReportTicketEntity>> tickets;
+    private final MediatorLiveData<ReportTicketEntity> trackedTicket = new MediatorLiveData<>();
     private final MediatorLiveData<DispenserEntity> reportedDispenser = new MediatorLiveData<>();
     private final MutableLiveData<Boolean> sending = new MutableLiveData<>(false);
     private final MutableLiveData<Outcome> outcome = new MutableLiveData<>();
@@ -55,15 +64,19 @@ public class ReportViewModel extends AndroidViewModel {
     public ReportViewModel(@NonNull Application application, @NonNull SavedStateHandle state) {
         super(application);
         this.state = state;
+        memory = application.getSharedPreferences("report_tracker", Context.MODE_PRIVATE);
 
         AirdropApp app = (AirdropApp) application;
         ticketRepository = app.getTicketRepository();
         dispenserRepository = app.getDispenserRepository();
         user = app.getAuthRepository().getCurrentUser();
+        tickets = ticketRepository.getAllTickets();
 
         boolean openedFromMap = state.contains(LATITUDE) && !state.contains(PIN);
         if (openedFromMap) state.set(PIN, BY_USER);
 
+        trackedTicket.addSource(user, u -> refreshTracker());
+        trackedTicket.addSource(tickets, list -> refreshTracker());
         reportedDispenser.addSource(dispenserRepository.getAllDispensers(), this::findReportedDispenser);
     }
 
@@ -158,6 +171,24 @@ public class ReportViewModel extends AndroidViewModel {
         return samePlace ? dispenser.id : null;
     }
 
+    // ---- Tracker (FR 2.3) ----
+
+    public LiveData<ReportTicketEntity> getTrackedTicket() { return trackedTicket; }
+
+    /** The photo the user attached to this ticket. The ticket model has no field for it, so it stays here. */
+    @Nullable
+    public String photoOf(ReportTicketEntity ticket) {
+        UserProfileEntity me = user.getValue();
+        if (me == null || !ticket.id.equals(memory.getString(LAST_TICKET + me.uid, null))) return null;
+        return memory.getString(LAST_PHOTO + me.uid, null);
+    }
+
+    private void refreshTracker() {
+        UserProfileEntity me = user.getValue();
+        trackedTicket.setValue(me == null ? null : HelpdeskTracker.latestFor(
+                tickets.getValue(), me.uid, memory.getString(LAST_TICKET + me.uid, null)));
+    }
+
     // ---- Sending ----
 
     public LiveData<Boolean> isSending() { return sending; }
@@ -185,7 +216,7 @@ public class ReportViewModel extends AndroidViewModel {
 
         sending.setValue(true);
         ticketRepository.submitOrMergeTicket(ticket, new UiCallback<>(
-                result -> sent(ReportRules.faultSentMessage(result)), this::sendFailed));
+                result -> faultSent(me, result), this::sendFailed));
     }
 
     public void sendNewDispenser(String faculty, String blockFloor) {
@@ -209,7 +240,7 @@ public class ReportViewModel extends AndroidViewModel {
 
         sending.setValue(true);
         dispenserRepository.submitNewDispenserRequest(request, photo, new UiCallback<>(
-                done -> sent(ReportRules.dispenserSentMessage()), this::sendFailed));
+                done -> sent(ReportRules.dispenserSentMessage(isOnline())), this::sendFailed));
     }
 
     private boolean canSend(@Nullable String problem) {
@@ -217,6 +248,15 @@ public class ReportViewModel extends AndroidViewModel {
         if (problem == null && user.getValue() == null) problem = "Sign in first, so you can track your report.";
         if (problem != null) outcome.setValue(new Outcome(false, problem));
         return problem == null;
+    }
+
+    private void faultSent(UserProfileEntity me, MergeResult result) {
+        memory.edit()
+                .putString(LAST_TICKET + me.uid, result.ticketId)
+                .putString(LAST_PHOTO + me.uid, getPhotoPath().getValue())
+                .apply();
+        refreshTracker();
+        sent(ReportRules.faultSentMessage(result, isOnline()));
     }
 
     private void sent(String message) {
@@ -235,4 +275,6 @@ public class ReportViewModel extends AndroidViewModel {
         sending.setValue(false);
         outcome.setValue(new Outcome(false, "Could not send. " + reason));
     }
+
+    private boolean isOnline() { return NetworkStatus.isOnline(getApplication()); }
 }

@@ -33,11 +33,14 @@ final class ReportRules {
         return blockFloor.trim().isEmpty() ? "Enter the block and floor." : null;
     }
 
-    static String faultSentMessage(MergeResult result) {
-        return "Ticket #" + result.ticketId + " created.";
+    static String faultSentMessage(MergeResult result, boolean online) {
+        String message = result.merged
+                ? "Merged with existing ticket #" + result.ticketId + ". Priority counter increased!"
+                : "Ticket #" + result.ticketId + " created.";
+        return online ? message : message + " " + NetworkStatus.SAVED_OFFLINE;
     }
 
-    static String dispenserSentMessage() {
-        return "New dispenser sent for review.";
+    static String dispenserSentMessage(boolean online) {
+        return online ? "New dispenser sent for review." : NetworkStatus.SAVED_OFFLINE;
     }
 }
