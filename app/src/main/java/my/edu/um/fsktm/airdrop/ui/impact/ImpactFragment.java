@@ -21,9 +21,10 @@ import my.edu.um.fsktm.airdrop.ui.impact.ImpactAdapters.RefillLogAdapter;
 import my.edu.um.fsktm.airdrop.ui.impact.ImpactViewModel.Scope;
 import my.edu.um.fsktm.airdrop.ui.report.LayoutTools;
 
-/** Bottles, CO2 and money saved, plus refill log, badges and leaderboard (FR 4.2, FR 4.3). */
+/** Bottles, CO2 and money saved, plus refill log, badges and leaderboard (FR 4.1, FR 4.2, FR 4.3). */
 public class ImpactFragment extends Fragment {
 
+    private static final String CHECK_IN_SHEET = "check_in";
     private static final int SPACE_UNDER_BUTTON_DP = 160; // the last row must scroll clear of the + button
 
     private ImpactViewModel viewModel;
@@ -40,6 +41,13 @@ public class ImpactFragment extends Fragment {
         setUpScope(view);
         setUpTotals(view);
         setUpLists(view);
+        view.findViewById(R.id.fabQuickCheckIn).setOnClickListener(v -> openCheckIn());
+        CheckInHelper.listen(this);
+    }
+
+    private void openCheckIn() {
+        if (getChildFragmentManager().findFragmentByTag(CHECK_IN_SHEET) != null) return; // double tap
+        CheckInBottomSheet.newInstance(null).showNow(getChildFragmentManager(), CHECK_IN_SHEET);
     }
 
     private void setUpScope(View view) {
