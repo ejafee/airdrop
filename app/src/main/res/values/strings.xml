@@ -33,4 +33,26 @@
     <string name="impact_tab_badges">Badges</string>
     <string name="impact_tab_leaderboard">Leaderboard</string>
     <string name="impact_quick_check_in">Quick refill check-in</string>
+
+    <!-- Report screen -->
+    <string name="report_mode_fault">Report Fault</string>
+    <string name="report_mode_add">Add Dispenser</string>
+    <string name="report_pin_hint">Drag pin to exact dispenser spot</string>
+    <string name="report_location_title">Location Details</string>
+    <string name="report_faculty">Faculty</string>
+    <string name="report_block_floor">Block &amp; Floor</string>
+    <string name="report_block_floor_hint">e.g. Block A, L1</string>
+    <string name="report_fault_title">Fault Category</string>
+    <string name="fault_leaking_pipe">Leaking Pipe</string>
+    <string name="fault_low_pressure">Low Pressure</string>
+    <string name="fault_foul_odor">Foul Odor</string>
+    <string name="fault_expired_filter">Expired Filter</string>
+    <string name="fault_no_water">No Water</string>
+    <string name="report_description_hint">Short description</string>
+    <string name="report_photo_title">Photo</string>
+    <string name="report_upload_photo">Upload Verification Photo</string>
+    <string name="report_photo_preview">Verification photo preview</string>
+    <string name="report_tracker_title">UM Helpdesk Tracker</string>
+    <string name="report_tracker_steps">Submitted → Assigned → Resolved</string>
+    <string name="report_send">Send to UM Helpdesk</string>
 </resources>
