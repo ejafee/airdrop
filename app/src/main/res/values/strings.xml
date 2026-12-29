@@ -86,4 +86,14 @@
     <string name="sheet_open_360">360 Room View</string>
     <string name="sheet_report">Report Issue</string>
     <string name="sheet_check_in">Check In &amp; Log Refill</string>
+
+    <!-- 360 view and check-in -->
+    <string name="checkin_landmark">Near DK1 &amp; MM3 Stairs</string>
+    <string name="checkin_title">Log Your Refill</string>
+    <string name="checkin_scan">Scan bottle</string>
+    <string name="checkin_question">How big is your bottle?</string>
+    <string name="checkin_250ml">250ml</string>
+    <string name="checkin_500ml">500ml</string>
+    <string name="checkin_1l">1L</string>
+    <string name="checkin_confirm">Confirm Check-In (500ml)</string>
 </resources>

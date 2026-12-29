@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Used twice: the Map opens it with the 360 picture, and the + button on Impact opens it without one -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:background="@color/surface_white">
+    android:orientation="vertical">
 
+    <!-- 1. The 360 picture, with the place name on top of it -->
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="280dp"
-        android:background="@color/deep_navy">
+        android:layout_height="280dp">
 
         <WebView
             android:id="@+id/webView360"
@@ -20,80 +21,115 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|start"
-            android:layout_margin="12dp"
+            android:layout_margin="8dp"
             android:background="@drawable/bg_pill_nav"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp"
-            android:text="Near DK1 &amp; MM3 Stairs"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="6dp"
+            android:text="@string/checkin_landmark"
             android:textColor="@color/text_primary"
             android:textSize="12sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            app:drawableStartCompat="@drawable/ic_pin" />
     </FrameLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="16dp">
 
+        <!-- 2. Heading, with the optional AI scan beside it.
+             To hide the scan, add android:visibility="gone" to btnScanBottleAi. Do not delete it -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/checkin_title"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnScanBottleAi"
+                style="@style/Widget.Material3.Button.TextButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="48dp"
+                android:text="@string/checkin_scan"
+                app:icon="@drawable/ic_camera" />
+        </LinearLayout>
+
+        <!-- 3. Bottle size. singleSelection means only one can be chosen at a time -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Log Your Refill"
+            android:text="@string/checkin_question"
             android:textColor="@color/text_primary"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textSize="14sp" />
 
         <com.google.android.material.chip.ChipGroup
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="8dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip250ml"
-                style="@style/Widget.Material3.Chip.Filter"
+                style="@style/AirdropChip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="250ml" />
+                android:text="@string/checkin_250ml" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip500ml"
-                style="@style/Widget.Material3.Chip.Filter"
+                style="@style/AirdropChip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="500ml" />
+                android:text="@string/checkin_500ml" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip1L"
-                style="@style/Widget.Material3.Chip.Filter"
+                style="@style/AirdropChip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="1L" />
+                android:text="@string/checkin_1l" />
         </com.google.android.material.chip.ChipGroup>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnScanBottleAi"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="12dp"
-            android:text="Optional: Scan Bottle Size (AI)" />
-
+        <!-- Hidden until a scan finishes. The code shows it -->
         <TextView
             android:id="@+id/tvScanEstimateResult"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="@color/text_muted"
-            android:textSize="13sp"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
             android:visibility="gone" />
 
+        <!-- 4. Main button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnConfirmCheckIn"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="12dp"
-            android:text="Confirm Check-In (500ml)" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="48dp"
+            android:text="@string/checkin_confirm" />
     </LinearLayout>
 </LinearLayout>
