@@ -108,4 +108,14 @@
     <string name="login_demo">Or try the demo</string>
     <string name="login_demo_student">Student</string>
     <string name="login_demo_admin">Admin</string>
+
+    <!-- Create account screen. It also uses the email and password text from Login -->
+    <string name="register_title">Create your account</string>
+    <string name="register_name">Name</string>
+    <string name="register_name_hint">Your name</string>
+    <string name="register_password_hint">At least 6 characters</string>
+    <string name="register_faculty">Faculty</string>
+    <string name="register_faculty_hint">For example, FSKTM</string>
+    <string name="register_create">Create Account</string>
+    <string name="register_back">Have an account? Sign In</string>
 </resources>
