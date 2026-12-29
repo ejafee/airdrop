@@ -55,4 +55,21 @@
     <string name="report_tracker_title">UM Helpdesk Tracker</string>
     <string name="report_tracker_steps">Submitted → Assigned → Resolved</string>
     <string name="report_send">Send to UM Helpdesk</string>
+
+    <!-- Admin screen -->
+    <string name="admin_title">JPPHB Admin Dashboard</string>
+    <string name="admin_switch">Admin</string>
+    <string name="admin_open_tickets">2\nOpen Tickets</string>
+    <string name="admin_avg_fix">18h\nAvg Fix</string>
+    <string name="admin_pending_pins">0\nPending Pins</string>
+    <string name="admin_ai_title">AI Daily Maintenance Summary</string>
+    <string name="admin_ai_body">Tap refresh to summarize open EN &amp; BM reports.</string>
+    <string name="admin_ai_refresh">Refresh AI Summary</string>
+    <string name="admin_tickets_heading">Repair Tickets</string>
+    <string name="admin_pins_heading">New Dispensers to Approve</string>
+    <string name="ticket_assign">Assign Tech</string>
+    <string name="ticket_photo">Post-Repair Photo</string>
+    <string name="pin_photo">Pending dispenser verification photo</string>
+    <string name="pin_approve">Approve</string>
+    <string name="pin_reject">Reject</string>
 </resources>
