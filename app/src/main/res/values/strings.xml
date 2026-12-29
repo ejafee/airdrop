@@ -96,4 +96,16 @@
     <string name="checkin_500ml">500ml</string>
     <string name="checkin_1l">1L</string>
     <string name="checkin_confirm">Confirm Check-In (500ml)</string>
+
+    <!-- Login screen -->
+    <string name="login_slogan">Find water. Save bottles.</string>
+    <string name="login_email">UM email</string>
+    <string name="login_email_hint">name@siswa.um.edu.my</string>
+    <string name="login_password">Password</string>
+    <string name="login_password_hint">Your password</string>
+    <string name="login_sign_in">Sign In</string>
+    <string name="login_register">New here? Register</string>
+    <string name="login_demo">Or try the demo</string>
+    <string name="login_demo_student">Student</string>
+    <string name="login_demo_admin">Admin</string>
 </resources>
