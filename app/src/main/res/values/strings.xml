@@ -5,4 +5,19 @@
     <string name="nav_impact">Impact</string>
     <string name="nav_report">Report</string>
     <string name="nav_admin">Admin</string>
+
+    <!-- Used on more than one screen -->
+    <string name="water_cold">Cold</string>
+    <string name="water_hot">Hot</string>
+    <string name="water_ambient">Ambient</string>
+    <string name="status_working">Working</string>
+
+    <!-- Map screen -->
+    <string name="map_filter_all_um">All UM</string>
+    <string name="map_filter_fsktm">FSKTM</string>
+    <string name="map_preview_photo">Dispenser photo</string>
+    <string name="map_preview_title">FSKTM Pilot Faculty (4 Dispensers)</string>
+    <string name="map_preview_verified">Verified 12m ago</string>
+    <string name="map_preview_bottles">1,240 bottles saved</string>
+    <string name="map_open_fsktm">Open FSKTM Dispensers</string>
 </resources>

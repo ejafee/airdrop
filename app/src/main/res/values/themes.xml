@@ -4,7 +4,24 @@
         <item name="colorPrimary">@color/primary_blue</item>
         <item name="colorOnPrimary">@color/surface_white</item>
         <item name="colorSurface">@color/surface_white</item>
+        <!-- Selected tabs: soft blue instead of the default purple -->
+        <item name="colorSecondaryContainer">@color/pill_surface_soft</item>
+        <item name="colorOnSecondaryContainer">@color/primary_blue</item>
+        <!-- Keep raised cards white instead of slightly tinted -->
+        <item name="elevationOverlayEnabled">false</item>
         <item name="android:colorBackground">@color/canvas_bg</item>
         <item name="android:statusBarColor">@color/sky_gradient_start</item>
+        <!-- Dark clock and battery icons, because our screens are light -->
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- One shared look for the filter chips, so we don't repeat it on every chip -->
+    <style name="AirdropChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">48dp</item>
+        <item name="chipCornerRadius">24dp</item>
+        <item name="chipBackgroundColor">@color/chip_background</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="chipIconVisible">true</item>
+        <item name="checkedIconVisible">false</item>
     </style>
 </resources>
