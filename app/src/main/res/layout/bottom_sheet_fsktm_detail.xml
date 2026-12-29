@@ -1,27 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Sheet that slides up from the Map. nestedScrollingEnabled lets the page scroll inside the sheet -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/surface_white">
+    android:nestedScrollingEnabled="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="16dp">
 
+        <!-- 1. Title, online label and close button -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="FSKTM Dispensers"
+                android:text="@string/sheet_title"
                 android:textColor="@color/text_primary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -30,10 +32,12 @@
                 android:id="@+id/tvOnlineStatusPill"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@color/status_working_bg"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:text="3/4 Online"
+                android:background="@drawable/bg_status_working"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp"
+                android:text="@string/sheet_online"
                 android:textColor="@color/status_working"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -43,102 +47,125 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Close dispenser sheet"
-                android:src="@android:drawable/ic_menu_close_clear_cancel" />
+                android:contentDescription="@string/sheet_close"
+                android:src="@drawable/ic_close" />
         </LinearLayout>
 
+        <!-- 2. Choose which blocks to show. Both can be on at the same time -->
         <com.google.android.material.chip.ChipGroup
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="4dp">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBlockA"
-                style="@style/Widget.Material3.Chip.Filter"
+                style="@style/AirdropChip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Block A" />
+                android:text="@string/sheet_block_a" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBlockB"
-                style="@style/Widget.Material3.Chip.Filter"
+                style="@style/AirdropChip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Block B" />
+                android:text="@string/sheet_block_b" />
         </com.google.android.material.chip.ChipGroup>
 
+        <!-- 3. The four dispensers. Each row uses item_fsktm_unit.xml -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerFsktmUnits"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="12dp"
+            android:nestedScrollingEnabled="false" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnOpen360View"
-            style="@style/Widget.Material3.Button.TonalButton"
+        <!-- 4. Details of the dispenser that was tapped -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="12dp"
-            android:text="360 Room View" />
-
-        <TextView
-            android:id="@+id/tvUnitTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Unit #1 - Block A, Level 1"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvUnitStatus"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Working"
-            android:textColor="@color/status_working" />
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <TextView
-            android:id="@+id/tvUnitWaterTypes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Cold, Hot, Ambient"
-            android:textColor="@color/text_muted" />
+            <TextView
+                android:id="@+id/tvUnitTitle"
+                style="@style/CardTitle"
+                android:text="@string/sheet_unit_title" />
 
-        <TextView
-            android:id="@+id/tvUnitBottlesSaved"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="382 Bottles Saved"
-            android:textColor="@color/primary_blue"
-            android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvUnitStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/status_working"
+                android:textColor="@color/status_working"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvUnitLastVerified"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Last verified 12m ago"
-            android:textColor="@color/text_muted" />
+            <TextView
+                android:id="@+id/tvUnitWaterTypes"
+                style="@style/DetailLine"
+                android:text="@string/sheet_water_types"
+                app:drawableStartCompat="@drawable/ic_ambient" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnCheckInRefill"
+            <TextView
+                android:id="@+id/tvUnitBottlesSaved"
+                style="@style/DetailLine"
+                android:text="@string/sheet_bottles"
+                app:drawableStartCompat="@drawable/ic_recycle" />
+
+            <TextView
+                android:id="@+id/tvUnitLastVerified"
+                style="@style/DetailLine"
+                android:text="@string/sheet_verified"
+                app:drawableStartCompat="@drawable/ic_clock" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOpen360View"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="48dp"
+                android:text="@string/sheet_open_360" />
+        </LinearLayout>
+
+        <!-- 5. Main buttons. Weight 2 is twice as wide as weight 1, because check in is used more often -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="14dp"
-            android:text="Check In &amp; Log Refill" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnReportIssue"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp"
-            android:text="Report Issue" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReportIssue"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="48dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="@string/sheet_report" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCheckInRefill"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="48dp"
+                android:text="@string/sheet_check_in" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

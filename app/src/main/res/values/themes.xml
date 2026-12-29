@@ -7,6 +7,8 @@
         <!-- Selected tabs: soft blue instead of the default purple -->
         <item name="colorSecondaryContainer">@color/pill_surface_soft</item>
         <item name="colorOnSecondaryContainer">@color/primary_blue</item>
+        <!-- Background of sheets that slide up from the bottom -->
+        <item name="colorSurfaceContainerLow">@color/canvas_bg</item>
         <!-- Keep raised cards white instead of slightly tinted -->
         <item name="elevationOverlayEnabled">false</item>
         <item name="android:colorBackground">@color/canvas_bg</item>
@@ -37,5 +39,17 @@
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- One line of details with a small blue icon in front -->
+    <style name="DetailLine">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="drawableTint">@color/primary_blue</item>
     </style>
 </resources>

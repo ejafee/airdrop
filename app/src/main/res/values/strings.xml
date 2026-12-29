@@ -72,4 +72,18 @@
     <string name="pin_photo">Pending dispenser verification photo</string>
     <string name="pin_approve">Approve</string>
     <string name="pin_reject">Reject</string>
+
+    <!-- FSKTM dispenser sheet -->
+    <string name="sheet_title">FSKTM Dispensers</string>
+    <string name="sheet_online">3/4 Online</string>
+    <string name="sheet_close">Close dispenser sheet</string>
+    <string name="sheet_block_a">Block A</string>
+    <string name="sheet_block_b">Block B</string>
+    <string name="sheet_unit_title">Unit #1 - Block A, Level 1</string>
+    <string name="sheet_water_types">Cold, Hot, Ambient</string>
+    <string name="sheet_bottles">382 Bottles Saved</string>
+    <string name="sheet_verified">Last verified 12m ago</string>
+    <string name="sheet_open_360">360 Room View</string>
+    <string name="sheet_report">Report Issue</string>
+    <string name="sheet_check_in">Check In &amp; Log Refill</string>
 </resources>
