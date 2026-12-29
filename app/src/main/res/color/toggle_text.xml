@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Personal / FSKTM switch: blue text when selected, navy when it sits on the gradient -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/primary_blue" android:state_checked="true" />
+    <item android:color="@color/deep_navy" />
+</selector>

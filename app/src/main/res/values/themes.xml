@@ -24,4 +24,9 @@
         <item name="chipIconVisible">true</item>
         <item name="checkedIconVisible">false</item>
     </style>
+
+    <!-- Makes the + button a full circle -->
+    <style name="CircleShape" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
 </resources>

@@ -20,4 +20,17 @@
     <string name="map_preview_verified">Verified 12m ago</string>
     <string name="map_preview_bottles">1,240 bottles saved</string>
     <string name="map_open_fsktm">Open FSKTM Dispensers</string>
+
+    <!-- Impact screen -->
+    <string name="impact_personal">Personal</string>
+    <string name="impact_fsktm">FSKTM</string>
+    <string name="impact_bottles">48</string>
+    <string name="impact_bottles_label">Plastic Bottles Saved</string>
+    <string name="impact_co2">3.9 kg\nCO2 Saved</string>
+    <string name="impact_money">RM 96\nSaved</string>
+    <string name="impact_streak">14-Day\nStreak</string>
+    <string name="impact_tab_log">Refill Log</string>
+    <string name="impact_tab_badges">Badges</string>
+    <string name="impact_tab_leaderboard">Leaderboard</string>
+    <string name="impact_quick_check_in">Quick refill check-in</string>
 </resources>
