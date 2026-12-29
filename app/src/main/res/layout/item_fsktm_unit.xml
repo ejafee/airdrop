@@ -1,29 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One dispenser in the FSKTM sheet. FsktmUnitAdapter fades the rows that are not selected,
-     so both texts are black to stay readable -->
+<!-- One dispenser in the FSKTM sheet. Black text, because rows that are not picked are faded -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    android:background="@drawable/bg_card_rounded"
-    android:gravity="center_vertical"
-    android:minHeight="48dp"
-    android:orientation="horizontal"
-    android:paddingStart="12dp"
-    android:paddingTop="8dp"
-    android:paddingEnd="12dp"
-    android:paddingBottom="8dp">
+    style="@style/ListRow"
+    android:padding="8dp">
 
-    <!-- Decoration only, so screen readers skip it -->
     <ImageView
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@drawable/bg_circle_soft"
-        android:importantForAccessibility="no"
-        android:scaleType="center"
-        android:src="@drawable/ic_ambient"
-        app:tint="@color/primary_blue" />
+        style="@style/RowIcon"
+        android:importantForAccessibility="no" />
 
     <LinearLayout
         android:layout_width="0dp"

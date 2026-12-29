@@ -4,17 +4,18 @@
     <string name="nav_map">Map</string>
     <string name="nav_impact">Impact</string>
     <string name="nav_report">Report</string>
-    <string name="nav_admin">Admin</string>
 
     <!-- Used on more than one screen -->
     <string name="water_cold">Cold</string>
     <string name="water_hot">Hot</string>
     <string name="water_ambient">Ambient</string>
     <string name="status_working">Working</string>
+    <string name="fsktm">FSKTM</string>
+    <string name="faculty">Faculty</string>
+    <string name="admin">Admin</string>
 
     <!-- Map screen -->
     <string name="map_filter_all_um">All UM</string>
-    <string name="map_filter_fsktm">FSKTM</string>
     <string name="map_preview_photo">Dispenser photo</string>
     <string name="map_preview_title">FSKTM Pilot Faculty (4 Dispensers)</string>
     <string name="map_preview_verified">Verified 12m ago</string>
@@ -23,7 +24,6 @@
 
     <!-- Impact screen -->
     <string name="impact_personal">Personal</string>
-    <string name="impact_fsktm">FSKTM</string>
     <string name="impact_bottles">48</string>
     <string name="impact_bottles_label">Plastic Bottles Saved</string>
     <string name="impact_co2">3.9 kg\nCO2 Saved</string>
@@ -39,7 +39,6 @@
     <string name="report_mode_add">Add Dispenser</string>
     <string name="report_pin_hint">Drag pin to exact dispenser spot</string>
     <string name="report_location_title">Location Details</string>
-    <string name="report_faculty">Faculty</string>
     <string name="report_block_floor">Block &amp; Floor</string>
     <string name="report_block_floor_hint">e.g. Block A, L1</string>
     <string name="report_fault_title">Fault Category</string>
@@ -58,7 +57,6 @@
 
     <!-- Admin screen -->
     <string name="admin_title">JPPHB Admin Dashboard</string>
-    <string name="admin_switch">Admin</string>
     <string name="admin_open_tickets">2\nOpen Tickets</string>
     <string name="admin_avg_fix">18h\nAvg Fix</string>
     <string name="admin_pending_pins">0\nPending Pins</string>
@@ -107,14 +105,12 @@
     <string name="login_register">New here? Register</string>
     <string name="login_demo">Or try the demo</string>
     <string name="login_demo_student">Student</string>
-    <string name="login_demo_admin">Admin</string>
 
     <!-- Create account screen. It also uses the email and password text from Login -->
     <string name="register_title">Create your account</string>
     <string name="register_name">Name</string>
     <string name="register_name_hint">Your name</string>
     <string name="register_password_hint">At least 6 characters</string>
-    <string name="register_faculty">Faculty</string>
     <string name="register_faculty_hint">For example, FSKTM</string>
     <string name="register_create">Create Account</string>
     <string name="register_back">Have an account? Sign In</string>

@@ -2,12 +2,8 @@
 <!-- One new dispenser waiting for approval on the Admin screen -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    android:background="@drawable/bg_card_rounded"
-    android:orientation="vertical"
-    android:padding="16dp">
+    style="@style/CardBox"
+    android:layout_marginBottom="8dp">
 
     <!-- Big photo so staff can check the dispenser. The card gives it round corners -->
     <com.google.android.material.card.MaterialCardView
@@ -28,22 +24,17 @@
 
     <TextView
         android:id="@+id/tvPendingPinTitle"
+        style="@style/CardTitle"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/text_primary"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        android:layout_marginTop="12dp" />
 
     <TextView
         android:id="@+id/tvPendingPinMeta"
+        style="@style/GreyText"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textColor="@color/text_muted"
-        android:textSize="14sp" />
+        android:layout_marginTop="4dp" />
 
-    <!-- Two buttons with weight 1, so each takes half of the row -->
+    <!-- Two buttons, half of the row each -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -52,27 +43,20 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnApprovePin"
+            style="@style/ButtonBlue"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minHeight="48dp"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:text="@string/pin_approve" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRejectPin"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/ButtonOutlined"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minHeight="48dp"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:text="@string/pin_reject" />

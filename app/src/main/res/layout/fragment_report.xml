@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ScrollView lets the long form scroll. It can only hold one child, so everything is in one LinearLayout -->
+<!-- ScrollView can only have one child, so everything is in one LinearLayout -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -25,29 +25,17 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnModeFault"
-                style="?attr/materialButtonOutlinedStyle"
+                style="@style/ButtonSwitch"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
-                android:text="@string/report_mode_fault"
-                android:textColor="@color/toggle_text"
-                app:strokeColor="@color/deep_navy" />
+                android:text="@string/report_mode_fault" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnModeAddDispenser"
-                style="?attr/materialButtonOutlinedStyle"
+                style="@style/ButtonSwitch"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
-                android:text="@string/report_mode_add"
-                android:textColor="@color/toggle_text"
-                app:strokeColor="@color/deep_navy" />
+                android:text="@string/report_mode_add" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <!-- 2. Map card -->
@@ -75,35 +63,25 @@
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                style="@style/SmallText"
                 android:layout_marginTop="8dp"
-                android:text="@string/report_pin_hint"
-                android:textColor="@color/text_muted"
-                android:textSize="12sp" />
+                android:text="@string/report_pin_hint" />
         </LinearLayout>
 
         <!-- 3. Location card -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_card_rounded"
-            android:orientation="vertical"
-            android:padding="16dp">
+            style="@style/CardBox"
+            android:layout_marginTop="12dp">
 
             <TextView
                 style="@style/CardTitle"
                 android:text="@string/report_location_title" />
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                style="@style/SmallText"
                 android:layout_marginTop="8dp"
                 android:labelFor="@id/spinnerFaculty"
-                android:text="@string/report_faculty"
-                android:textColor="@color/text_muted"
-                android:textSize="12sp" />
+                android:text="@string/faculty" />
 
             <!-- The border is on this box so the Spinner keeps its own arrow -->
             <FrameLayout
@@ -119,37 +97,22 @@
             </FrameLayout>
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                style="@style/SmallText"
                 android:layout_marginTop="12dp"
                 android:labelFor="@id/etBlockFloor"
-                android:text="@string/report_block_floor"
-                android:textColor="@color/text_muted"
-                android:textSize="12sp" />
+                android:text="@string/report_block_floor" />
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etBlockFloor"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_input"
+                style="@style/FormBox"
                 android:hint="@string/report_block_floor_hint"
-                android:inputType="textCapWords"
-                android:minHeight="48dp"
-                android:padding="12dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_muted"
-                android:textSize="16sp" />
+                android:inputType="textCapWords" />
         </LinearLayout>
 
         <!-- 4. Fault card. ReportFragment hides this whole card in Add Dispenser mode -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_card_rounded"
-            android:orientation="vertical"
-            android:padding="16dp">
+            style="@style/CardBox"
+            android:layout_marginTop="12dp">
 
             <TextView
                 style="@style/CardTitle"
@@ -166,59 +129,39 @@
 
                 <com.google.android.material.chip.Chip
                     style="@style/AirdropChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
                     android:text="@string/fault_leaking_pipe" />
 
                 <com.google.android.material.chip.Chip
                     style="@style/AirdropChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
                     android:text="@string/fault_low_pressure" />
 
                 <com.google.android.material.chip.Chip
                     style="@style/AirdropChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
                     android:text="@string/fault_foul_odor" />
 
                 <com.google.android.material.chip.Chip
                     style="@style/AirdropChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
                     android:text="@string/fault_expired_filter" />
 
                 <com.google.android.material.chip.Chip
                     style="@style/AirdropChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
                     android:text="@string/fault_no_water" />
             </com.google.android.material.chip.ChipGroup>
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDescription"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/FormBox"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_input"
                 android:gravity="top"
                 android:hint="@string/report_description_hint"
                 android:inputType="textCapSentences|textMultiLine"
-                android:minLines="2"
-                android:padding="12dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_muted"
-                android:textSize="16sp" />
+                android:minLines="2" />
         </LinearLayout>
 
         <!-- 5. Photo card. The preview stays hidden until a photo is chosen -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_card_rounded"
-            android:orientation="vertical"
-            android:padding="16dp">
+            style="@style/CardBox"
+            android:layout_marginTop="12dp">
 
             <TextView
                 style="@style/CardTitle"
@@ -226,13 +169,8 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnUploadVerifyPhoto"
-                style="@style/Widget.Material3.Button.OutlinedButton.Icon"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/ButtonOutlined"
                 android:layout_marginTop="8dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
                 android:text="@string/report_upload_photo"
                 app:icon="@drawable/ic_camera"
                 app:iconGravity="textStart" />
@@ -250,35 +188,24 @@
         <!-- 6. Tracker card. HelpdeskTracker replaces this text with the three steps -->
         <LinearLayout
             android:id="@+id/layoutHelpdeskTracker"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_card_rounded"
-            android:orientation="vertical"
-            android:padding="16dp">
+            style="@style/CardBox"
+            android:layout_marginTop="12dp">
 
             <TextView
                 style="@style/CardTitle"
                 android:text="@string/report_tracker_title" />
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                style="@style/GreyText"
                 android:layout_marginTop="4dp"
-                android:text="@string/report_tracker_steps"
-                android:textColor="@color/text_muted"
-                android:textSize="14sp" />
+                android:text="@string/report_tracker_steps" />
         </LinearLayout>
 
         <!-- 7. Send button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSubmitReport"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/ButtonBlue"
             android:layout_marginTop="16dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minHeight="48dp"
             android:text="@string/report_send" />
     </LinearLayout>
 </ScrollView>

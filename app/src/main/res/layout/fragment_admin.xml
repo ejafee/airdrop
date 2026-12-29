@@ -11,16 +11,9 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- 1. Blue header, same look as the Impact screen. Text here is navy so it is easy to read -->
+        <!-- 1. Blue header -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_sky_gradient"
-            android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="28dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="16dp">
+            style="@style/BlueHeader">
 
             <!-- Title on the left, switch on the right -->
             <LinearLayout
@@ -44,11 +37,11 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:minHeight="48dp"
-                    android:text="@string/admin_switch"
+                    android:text="@string/admin"
                     android:textColor="@color/deep_navy" />
             </LinearLayout>
 
-            <!-- Three tiles that share the width equally. Each is one TextView with two lines -->
+            <!-- Three number tiles -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -57,41 +50,20 @@
 
                 <TextView
                     android:id="@+id/tvOpenTicketsCount"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card_rounded"
-                    android:gravity="center"
-                    android:padding="12dp"
-                    android:text="@string/admin_open_tickets"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
+                    style="@style/NumberTile"
+                    android:text="@string/admin_open_tickets" />
 
                 <TextView
                     android:id="@+id/tvAvgFixTime"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    style="@style/NumberTile"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card_rounded"
-                    android:gravity="center"
-                    android:padding="12dp"
-                    android:text="@string/admin_avg_fix"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
+                    android:text="@string/admin_avg_fix" />
 
                 <TextView
                     android:id="@+id/tvPendingPinsCount"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card_rounded"
-                    android:gravity="center"
-                    android:padding="12dp"
-                    android:text="@string/admin_pending_pins"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
+                    style="@style/NumberTile"
+                    android:text="@string/admin_pending_pins" />
             </LinearLayout>
         </LinearLayout>
 
@@ -129,21 +101,15 @@
 
                     <TextView
                         android:id="@+id/tvAiSummaryBody"
+                        style="@style/NormalText"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="@string/admin_ai_body"
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp" />
+                        android:text="@string/admin_ai_body" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnRefreshAiSummary"
-                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        style="@style/ButtonText"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:insetTop="0dp"
-                        android:insetBottom="0dp"
-                        android:minHeight="48dp"
                         android:paddingStart="0dp"
                         android:text="@string/admin_ai_refresh"
                         app:icon="@drawable/ic_refresh" />
@@ -156,7 +122,7 @@
                 android:layout_marginTop="20dp"
                 android:text="@string/admin_tickets_heading" />
 
-            <!-- The page already scrolls, so the lists do not scroll by themselves -->
+            <!-- The page scrolls, so the lists do not need to -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerRepairTickets"
                 android:layout_width="match_parent"

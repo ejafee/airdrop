@@ -19,6 +19,8 @@
 
     <!-- One shared look for the filter chips, so we don't repeat it on every chip -->
     <style name="AirdropChip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="chipMinHeight">48dp</item>
         <item name="chipCornerRadius">24dp</item>
         <item name="chipBackgroundColor">@color/chip_background</item>
@@ -32,24 +34,150 @@
         <item name="cornerSize">50%</item>
     </style>
 
-    <!-- Bold heading at the top of a card -->
-    <style name="CardTitle">
+    <!-- BUTTONS: all are 48dp high. Insets are 0 so the coloured part is 48dp too -->
+    <style name="ButtonBlue" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="ButtonOutlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="ButtonText" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="ButtonSoft" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Same as ButtonOutlined, for the switches on Impact and Report -->
+    <style name="ButtonSwitch" parent="ButtonOutlined">
+        <item name="android:textColor">@color/toggle_text</item>
+        <item name="strokeColor">@color/deep_navy</item>
+    </style>
+
+    <!-- BOXES -->
+    <style name="CardBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_card_rounded</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <!-- One row in a list -->
+    <style name="ListRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:background">@drawable/bg_card_rounded</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <!-- Blue top part of Impact and Admin -->
+    <style name="BlueHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_sky_gradient</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">28dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+    </style>
+
+    <!-- White tile with a number. weight 1 makes the three tiles the same width -->
+    <style name="NumberTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_card_rounded</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Box to type in -->
+    <style name="FormBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- PICTURES -->
+    <style name="LogoCircle">
+        <item name="android:layout_width">64dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:background">@drawable/bg_pill_nav</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:src">@drawable/ic_logo</item>
+    </style>
+
+    <!-- Blue water drop at the start of a row -->
+    <style name="RowIcon">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/bg_circle_soft</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:src">@drawable/ic_ambient</item>
+        <item name="tint">@color/primary_blue</item>
+    </style>
+
+    <!-- TEXT -->
+    <style name="NormalText">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="BoldText" parent="NormalText">
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="CardTitle" parent="BoldText">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="GreyText" parent="NormalText">
+        <item name="android:textColor">@color/text_muted</item>
+    </style>
+
+    <style name="SmallText" parent="GreyText">
+        <item name="android:textSize">12sp</item>
+    </style>
+
     <!-- One line of details with a small blue icon in front -->
-    <style name="DetailLine">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
+    <style name="DetailLine" parent="NormalText">
         <item name="android:layout_marginTop">8dp</item>
         <item name="android:drawablePadding">8dp</item>
         <item name="android:gravity">center_vertical</item>
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textSize">14sp</item>
         <item name="drawableTint">@color/primary_blue</item>
     </style>
 </resources>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- fillViewport makes the page at least as tall as the screen, so everything can sit in the middle.
-     fitsSystemWindows leaves room for the keyboard, so the form can still scroll -->
+<!-- Login screen. fitsSystemWindows leaves room for the keyboard -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -21,12 +20,8 @@
 
         <!-- 1. Water drop, app name and slogan -->
         <ImageView
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:background="@drawable/bg_pill_nav"
-            android:importantForAccessibility="no"
-            android:padding="12dp"
-            android:src="@drawable/ic_logo" />
+            style="@style/LogoCircle"
+            android:importantForAccessibility="no" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -46,82 +41,45 @@
 
         <!-- 2. White card with the form -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_card_rounded"
-            android:orientation="vertical"
-            android:padding="16dp">
+            style="@style/CardBox"
+            android:layout_marginTop="24dp">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                style="@style/BoldText"
                 android:labelFor="@id/etEmail"
-                android:text="@string/login_email"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:text="@string/login_email" />
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEmail"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                style="@style/FormBox"
                 android:autofillHints="emailAddress"
-                android:background="@drawable/bg_input"
                 android:hint="@string/login_email_hint"
-                android:inputType="textEmailAddress"
-                android:minHeight="48dp"
-                android:padding="12dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_muted"
-                android:textSize="16sp" />
+                android:inputType="textEmailAddress" />
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                style="@style/BoldText"
                 android:layout_marginTop="12dp"
                 android:labelFor="@id/etPassword"
-                android:text="@string/login_password"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:text="@string/login_password" />
 
             <!-- textPassword shows dots instead of the letters -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPassword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                style="@style/FormBox"
                 android:autofillHints="password"
-                android:background="@drawable/bg_input"
                 android:hint="@string/login_password_hint"
-                android:inputType="textPassword"
-                android:minHeight="48dp"
-                android:padding="12dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_muted"
-                android:textSize="16sp" />
+                android:inputType="textPassword" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSignIn"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/ButtonBlue"
                 android:layout_marginTop="16dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
                 android:text="@string/login_sign_in" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRegister"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/ButtonText"
                 android:layout_marginTop="4dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
                 android:text="@string/login_register" />
         </LinearLayout>
 
@@ -142,27 +100,19 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDemoStudent"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/ButtonOutlined"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
                 android:text="@string/login_demo_student"
                 app:backgroundTint="@color/surface_white" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDemoAdmin"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/ButtonOutlined"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
-                android:text="@string/login_demo_admin"
+                android:text="@string/admin"
                 app:backgroundTint="@color/surface_white" />
         </LinearLayout>
     </LinearLayout>

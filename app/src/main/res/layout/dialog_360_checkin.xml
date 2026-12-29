@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Used twice: the Map opens it with the 360 picture, and the + button on Impact opens it without one -->
+<!-- Check-in screen. The Map and the + button on Impact both open it -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -43,8 +43,7 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- 2. Heading, with the optional AI scan beside it.
-             To hide the scan, add android:visibility="gone" to btnScanBottleAi. Do not delete it -->
+        <!-- 2. Heading and scan button. To hide the scan button use visibility="gone", do not delete it -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -63,23 +62,16 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnScanBottleAi"
-                style="@style/Widget.Material3.Button.TextButton.Icon"
+                style="@style/ButtonText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
                 android:text="@string/checkin_scan"
                 app:icon="@drawable/ic_camera" />
         </LinearLayout>
 
-        <!-- 3. Bottle size. singleSelection means only one can be chosen at a time -->
+        <!-- 3. Bottle size. singleSelection = only one can be picked -->
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/checkin_question"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp" />
+            style="@style/NormalText"
+            android:text="@string/checkin_question" />
 
         <com.google.android.material.chip.ChipGroup
             android:layout_width="match_parent"
@@ -91,45 +83,32 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip250ml"
                 style="@style/AirdropChip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:text="@string/checkin_250ml" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip500ml"
                 style="@style/AirdropChip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:checked="true"
                 android:text="@string/checkin_500ml" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip1L"
                 style="@style/AirdropChip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:text="@string/checkin_1l" />
         </com.google.android.material.chip.ChipGroup>
 
-        <!-- Hidden until a scan finishes. The code shows it -->
+        <!-- Hidden until a scan is done -->
         <TextView
             android:id="@+id/tvScanEstimateResult"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/NormalText"
             android:layout_marginTop="8dp"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp"
             android:visibility="gone" />
 
         <!-- 4. Main button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnConfirmCheckIn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/ButtonBlue"
             android:layout_marginTop="16dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minHeight="48dp"
             android:text="@string/checkin_confirm" />
     </LinearLayout>
 </LinearLayout>

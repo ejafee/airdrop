@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- One row in the Leaderboard: rank, name, score -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    android:background="@drawable/bg_card_rounded"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:padding="12dp">
+    style="@style/ListRow">
 
     <TextView
         android:id="@+id/tvRank"
@@ -22,18 +16,12 @@
 
     <TextView
         android:id="@+id/tvLeaderName"
+        style="@style/NormalText"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:textColor="@color/text_primary"
-        android:textSize="14sp" />
+        android:layout_weight="1" />
 
     <TextView
         android:id="@+id/tvLeaderScore"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:textColor="@color/text_primary"
-        android:textSize="14sp"
-        android:textStyle="bold" />
+        style="@style/BoldText"
+        android:layout_marginStart="8dp" />
 </LinearLayout>

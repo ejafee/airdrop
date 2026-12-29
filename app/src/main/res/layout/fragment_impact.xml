@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FrameLayout lets the round + button float on top of the page -->
+<!-- FrameLayout puts the + button on top of the page -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -12,17 +12,10 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- 1. Blue header. Text here is navy because white is too faint on light blue -->
+        <!-- 1. Blue header. Navy text is easier to read than white here -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_sky_gradient"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="28dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="16dp">
+            style="@style/BlueHeader"
+            android:gravity="center_horizontal">
 
             <!-- Switch between my own numbers and the whole faculty's -->
             <com.google.android.material.button.MaterialButtonToggleGroup
@@ -34,27 +27,15 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPersonal"
-                    style="?attr/materialButtonOutlinedStyle"
+                    style="@style/ButtonSwitch"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:minHeight="48dp"
-                    android:text="@string/impact_personal"
-                    android:textColor="@color/toggle_text"
-                    app:strokeColor="@color/deep_navy" />
+                    android:text="@string/impact_personal" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFsktm"
-                    style="?attr/materialButtonOutlinedStyle"
+                    style="@style/ButtonSwitch"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:minHeight="48dp"
-                    android:text="@string/impact_fsktm"
-                    android:textColor="@color/toggle_text"
-                    app:strokeColor="@color/deep_navy" />
+                    android:text="@string/fsktm" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <TextView
@@ -75,8 +56,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Three tiles. Each has weight 1, so they share the width equally.
-                 ImpactFragment expects each tile to be one TextView with two lines. -->
+            <!-- Three number tiles -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -85,41 +65,20 @@
 
                 <TextView
                     android:id="@+id/tvCo2Saved"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card_rounded"
-                    android:gravity="center"
-                    android:padding="12dp"
-                    android:text="@string/impact_co2"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
+                    style="@style/NumberTile"
+                    android:text="@string/impact_co2" />
 
                 <TextView
                     android:id="@+id/tvMoneySaved"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    style="@style/NumberTile"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card_rounded"
-                    android:gravity="center"
-                    android:padding="12dp"
-                    android:text="@string/impact_money"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
+                    android:text="@string/impact_money" />
 
                 <TextView
                     android:id="@+id/tvStreakDays"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card_rounded"
-                    android:gravity="center"
-                    android:padding="12dp"
-                    android:text="@string/impact_streak"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
+                    style="@style/NumberTile"
+                    android:text="@string/impact_streak" />
             </LinearLayout>
         </LinearLayout>
 

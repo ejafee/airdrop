@@ -1,4 +1,5 @@
-<!-- Shield icon for the Admin tab -->
+<!-- Shield icon for the Admin tab.
+     Google Material Icons "shield", Apache License 2.0 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"

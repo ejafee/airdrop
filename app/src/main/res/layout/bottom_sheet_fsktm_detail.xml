@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sheet that slides up from the Map. nestedScrollingEnabled lets the page scroll inside the sheet -->
+<!-- Sheet that slides up from the Map -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -51,7 +51,7 @@
                 android:src="@drawable/ic_close" />
         </LinearLayout>
 
-        <!-- 2. Choose which blocks to show. Both can be on at the same time -->
+        <!-- 2. Block A and Block B buttons -->
         <com.google.android.material.chip.ChipGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -60,16 +60,12 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBlockA"
                 style="@style/AirdropChip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:checked="true"
                 android:text="@string/sheet_block_a" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBlockB"
                 style="@style/AirdropChip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:checked="true"
                 android:text="@string/sheet_block_b" />
         </com.google.android.material.chip.ChipGroup>
@@ -84,12 +80,8 @@
 
         <!-- 4. Details of the dispenser that was tapped -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:background="@drawable/bg_card_rounded"
-            android:orientation="vertical"
-            android:padding="16dp">
+            style="@style/CardBox"
+            android:layout_marginTop="4dp">
 
             <TextView
                 android:id="@+id/tvUnitTitle"
@@ -126,17 +118,12 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOpen360View"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                style="@style/ButtonSoft"
                 android:layout_marginTop="12dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
                 android:text="@string/sheet_open_360" />
         </LinearLayout>
 
-        <!-- 5. Main buttons. Weight 2 is twice as wide as weight 1, because check in is used more often -->
+        <!-- 5. Two buttons. weight 2 is twice as wide as weight 1 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -145,26 +132,19 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnReportIssue"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/ButtonOutlined"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"
                 android:text="@string/sheet_report" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCheckInRefill"
+                style="@style/ButtonBlue"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
                 android:layout_weight="2"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minHeight="48dp"
                 android:text="@string/sheet_check_in" />
         </LinearLayout>
     </LinearLayout>
