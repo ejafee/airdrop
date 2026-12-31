@@ -2,11 +2,11 @@ package my.edu.um.fsktm.airdrop;
 
 import android.app.Application;
 import my.edu.um.fsktm.airdrop.ai.AiService;
-import my.edu.um.fsktm.airdrop.ai.StubAiService;
+import my.edu.um.fsktm.airdrop.ai.GeminiAiService;
+import my.edu.um.fsktm.airdrop.data.repository.AirdropRepositoryProvider;
 import my.edu.um.fsktm.airdrop.data.repository.AuthRepository;
 import my.edu.um.fsktm.airdrop.data.repository.CheckInRepository;
 import my.edu.um.fsktm.airdrop.data.repository.DispenserRepository;
-import my.edu.um.fsktm.airdrop.data.repository.InMemoryStubRepositories;
 import my.edu.um.fsktm.airdrop.data.repository.TicketRepository;
 
 public class AirdropApp extends Application {
@@ -19,12 +19,8 @@ public class AirdropApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        InMemoryStubRepositories stub = new InMemoryStubRepositories(this);
-        dispenserRepository = stub;
-        ticketRepository = stub;
-        checkInRepository = stub;
-        authRepository = stub;
-        aiService = new StubAiService();
+        AirdropRepositoryProvider.wireInto(this);
+        aiService = new GeminiAiService();
     }
 
     public DispenserRepository getDispenserRepository() { return dispenserRepository; }
