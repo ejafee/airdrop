@@ -4,5 +4,114 @@
     <string name="nav_map">Map</string>
     <string name="nav_impact">Impact</string>
     <string name="nav_report">Report</string>
-    <string name="nav_admin">Admin</string>
+
+    <!-- Used on more than one screen -->
+    <string name="water_cold">Cold</string>
+    <string name="water_hot">Hot</string>
+    <string name="water_ambient">Ambient</string>
+    <string name="status_working">Working</string>
+    <string name="fsktm">FSKTM</string>
+    <string name="faculty">Faculty</string>
+    <string name="admin">Admin</string>
+
+    <!-- Map screen -->
+    <string name="map_filter_all_um">All UM</string>
+    <string name="map_preview_photo">Dispenser photo</string>
+    <string name="map_preview_title">FSKTM Pilot Faculty (4 Dispensers)</string>
+    <string name="map_preview_verified">Verified 12m ago</string>
+    <string name="map_preview_bottles">1,240 bottles saved</string>
+    <string name="map_open_fsktm">Open FSKTM Dispensers</string>
+
+    <!-- Impact screen -->
+    <string name="impact_personal">Personal</string>
+    <string name="impact_bottles">48</string>
+    <string name="impact_bottles_label">Plastic Bottles Saved</string>
+    <string name="impact_co2">3.9 kg\nCO2 Saved</string>
+    <string name="impact_money">RM 96\nSaved</string>
+    <string name="impact_streak">14-Day\nStreak</string>
+    <string name="impact_tab_log">Refill Log</string>
+    <string name="impact_tab_badges">Badges</string>
+    <string name="impact_tab_leaderboard">Leaderboard</string>
+    <string name="impact_quick_check_in">Quick refill check-in</string>
+
+    <!-- Report screen -->
+    <string name="report_mode_fault">Report Fault</string>
+    <string name="report_mode_add">Add Dispenser</string>
+    <string name="report_pin_hint">Drag pin to exact dispenser spot</string>
+    <string name="report_location_title">Location Details</string>
+    <string name="report_block_floor">Block &amp; Floor</string>
+    <string name="report_block_floor_hint">e.g. Block A, L1</string>
+    <string name="report_fault_title">Fault Category</string>
+    <string name="fault_leaking_pipe">Leaking Pipe</string>
+    <string name="fault_low_pressure">Low Pressure</string>
+    <string name="fault_foul_odor">Foul Odor</string>
+    <string name="fault_expired_filter">Expired Filter</string>
+    <string name="fault_no_water">No Water</string>
+    <string name="report_description_hint">Short description</string>
+    <string name="report_photo_title">Photo</string>
+    <string name="report_upload_photo">Upload Verification Photo</string>
+    <string name="report_photo_preview">Verification photo preview</string>
+    <string name="report_tracker_title">UM Helpdesk Tracker</string>
+    <string name="report_tracker_steps">Submitted → Assigned → Resolved</string>
+    <string name="report_send">Send to UM Helpdesk</string>
+
+    <!-- Admin screen -->
+    <string name="admin_title">JPPHB Admin Dashboard</string>
+    <string name="admin_open_tickets">2\nOpen Tickets</string>
+    <string name="admin_avg_fix">18h\nAvg Fix</string>
+    <string name="admin_pending_pins">0\nPending Pins</string>
+    <string name="admin_ai_title">AI Daily Maintenance Summary</string>
+    <string name="admin_ai_body">Tap refresh to summarize open EN &amp; BM reports.</string>
+    <string name="admin_ai_refresh">Refresh AI Summary</string>
+    <string name="admin_tickets_heading">Repair Tickets</string>
+    <string name="admin_pins_heading">New Dispensers to Approve</string>
+    <string name="ticket_assign">Assign Tech</string>
+    <string name="ticket_photo">Post-Repair Photo</string>
+    <string name="pin_photo">Pending dispenser verification photo</string>
+    <string name="pin_approve">Approve</string>
+    <string name="pin_reject">Reject</string>
+
+    <!-- FSKTM dispenser sheet -->
+    <string name="sheet_title">FSKTM Dispensers</string>
+    <string name="sheet_online">3/4 Online</string>
+    <string name="sheet_close">Close dispenser sheet</string>
+    <string name="sheet_block_a">Block A</string>
+    <string name="sheet_block_b">Block B</string>
+    <string name="sheet_unit_title">Unit #1 - Block A, Level 1</string>
+    <string name="sheet_water_types">Cold, Hot, Ambient</string>
+    <string name="sheet_bottles">382 Bottles Saved</string>
+    <string name="sheet_verified">Last verified 12m ago</string>
+    <string name="sheet_open_360">360 Room View</string>
+    <string name="sheet_report">Report Issue</string>
+    <string name="sheet_check_in">Check In &amp; Log Refill</string>
+
+    <!-- 360 view and check-in -->
+    <string name="checkin_landmark">Near DK1 &amp; MM3 Stairs</string>
+    <string name="checkin_title">Log Your Refill</string>
+    <string name="checkin_scan">Scan bottle</string>
+    <string name="checkin_question">How big is your bottle?</string>
+    <string name="checkin_250ml">250ml</string>
+    <string name="checkin_500ml">500ml</string>
+    <string name="checkin_1l">1L</string>
+    <string name="checkin_confirm">Confirm Check-In (500ml)</string>
+
+    <!-- Login screen -->
+    <string name="login_slogan">Find water. Save bottles.</string>
+    <string name="login_email">UM email</string>
+    <string name="login_email_hint">name@siswa.um.edu.my</string>
+    <string name="login_password">Password</string>
+    <string name="login_password_hint">Your password</string>
+    <string name="login_sign_in">Sign In</string>
+    <string name="login_register">New here? Register</string>
+    <string name="login_demo">Or try the demo</string>
+    <string name="login_demo_student">Student</string>
+
+    <!-- Create account screen. It also uses the email and password text from Login -->
+    <string name="register_title">Create your account</string>
+    <string name="register_name">Name</string>
+    <string name="register_name_hint">Your name</string>
+    <string name="register_password_hint">At least 6 characters</string>
+    <string name="register_faculty_hint">For example, FSKTM</string>
+    <string name="register_create">Create Account</string>
+    <string name="register_back">Have an account? Sign In</string>
 </resources>

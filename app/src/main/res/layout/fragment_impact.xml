@@ -1,62 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- FrameLayout puts the + button on top of the page -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/canvas_bg">
 
+    <!-- The page: header, tabs and list, one under the other -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+        <!-- 1. Blue header. Navy text is easier to read than white here -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_sky_gradient"
-            android:padding="20dp"
+            style="@style/BlueHeader"
             android:gravity="center_horizontal">
 
+            <!-- Switch between my own numbers and the whole faculty's -->
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/toggleScope"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:singleSelection="true"
-                app:checkedButton="@id/btnPersonal">
+                app:checkedButton="@id/btnPersonal"
+                app:singleSelection="true">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPersonal"
-                    style="?attr/materialButtonOutlinedStyle"
+                    style="@style/ButtonSwitch"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="Personal" />
+                    android:text="@string/impact_personal" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFsktm"
-                    style="?attr/materialButtonOutlinedStyle"
+                    style="@style/ButtonSwitch"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="FSKTM" />
+                    android:text="@string/fsktm" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <TextView
                 android:id="@+id/tvHeroBottlesSaved"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="48"
-                android:textColor="@color/surface_white"
-                android:textSize="54sp"
+                android:layout_marginTop="8dp"
+                android:text="@string/impact_bottles"
+                android:textColor="@color/deep_navy"
+                android:textSize="64sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Plastic Bottles Saved"
-                android:textColor="@color/surface_white"
-                android:textSize="14sp" />
+                android:text="@string/impact_bottles_label"
+                android:textColor="@color/deep_navy"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
+            <!-- Three number tiles -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -65,45 +65,24 @@
 
                 <TextView
                     android:id="@+id/tvCo2Saved"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="3.9 kg\nCO2 Saved"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:background="@drawable/bg_card_rounded"
-                    android:padding="10dp"
-                    android:layout_marginEnd="6dp" />
+                    style="@style/NumberTile"
+                    android:text="@string/impact_co2" />
 
                 <TextView
                     android:id="@+id/tvMoneySaved"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="RM 96\nSaved"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:background="@drawable/bg_card_rounded"
-                    android:padding="10dp"
-                    android:layout_marginHorizontal="3dp" />
+                    style="@style/NumberTile"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/impact_money" />
 
                 <TextView
                     android:id="@+id/tvStreakDays"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="14-Day\nStreak"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:background="@drawable/bg_card_rounded"
-                    android:padding="10dp"
-                    android:layout_marginStart="6dp" />
+                    style="@style/NumberTile"
+                    android:text="@string/impact_streak" />
             </LinearLayout>
         </LinearLayout>
 
+        <!-- 2. Tabs that choose which list is shown -->
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/tabLayoutImpact"
             android:layout_width="match_parent"
@@ -113,36 +92,38 @@
             <com.google.android.material.tabs.TabItem
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Refill Log" />
+                android:text="@string/impact_tab_log" />
 
             <com.google.android.material.tabs.TabItem
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Badges" />
+                android:text="@string/impact_tab_badges" />
 
             <com.google.android.material.tabs.TabItem
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Leaderboard" />
+                android:text="@string/impact_tab_leaderboard" />
         </com.google.android.material.tabs.TabLayout>
 
+        <!-- 3. The list takes all the height that is left -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerImpactContent"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:padding="12dp" />
+            android:padding="16dp" />
     </LinearLayout>
 
+    <!-- 4. Round + button in the bottom right corner -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabQuickCheckIn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="92dp"
-        android:contentDescription="Quick refill check-in"
-        android:src="@android:drawable/ic_input_add"
+        android:layout_margin="16dp"
+        android:contentDescription="@string/impact_quick_check_in"
+        android:src="@drawable/ic_add"
         app:backgroundTint="@color/deep_navy"
+        app:shapeAppearanceOverlay="@style/CircleShape"
         app:tint="@color/surface_white" />
 </FrameLayout>

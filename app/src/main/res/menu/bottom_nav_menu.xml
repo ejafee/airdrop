@@ -2,18 +2,18 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/mapFragment"
-        android:icon="@android:drawable/ic_dialog_map"
+        android:icon="@drawable/ic_map"
         android:title="@string/nav_map" />
     <item
         android:id="@+id/impactFragment"
-        android:icon="@android:drawable/ic_menu_myplaces"
+        android:icon="@drawable/ic_ambient"
         android:title="@string/nav_impact" />
     <item
         android:id="@+id/reportFragment"
-        android:icon="@android:drawable/ic_menu_edit"
+        android:icon="@drawable/ic_report"
         android:title="@string/nav_report" />
     <item
         android:id="@+id/adminDashboardFragment"
-        android:icon="@android:drawable/ic_menu_manage"
-        android:title="@string/nav_admin" />
+        android:icon="@drawable/ic_admin"
+        android:title="@string/admin" />
 </menu>

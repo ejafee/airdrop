@@ -1,80 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Login screen. fitsSystemWindows leaves room for the keyboard -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_sky_gradient"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:gravity="center"
-        android:padding="24dp">
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp">
+
+        <!-- 1. Water drop, app name and slogan -->
+        <ImageView
+            style="@style/LogoCircle"
+            android:importantForAccessibility="no" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="@string/app_name"
-            android:textColor="@color/surface_white"
+            android:textColor="@color/deep_navy"
             android:textSize="34sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp" />
+            android:textStyle="bold" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card_rounded"
-            android:padding="20dp">
+            android:text="@string/login_slogan"
+            android:textColor="@color/deep_navy"
+            android:textSize="16sp" />
+
+        <!-- 2. White card with the form -->
+        <LinearLayout
+            style="@style/CardBox"
+            android:layout_marginTop="24dp">
+
+            <TextView
+                style="@style/BoldText"
+                android:labelFor="@id/etEmail"
+                android:text="@string/login_email" />
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEmail"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="UM Email"
+                style="@style/FormBox"
+                android:autofillHints="emailAddress"
+                android:hint="@string/login_email_hint"
                 android:inputType="textEmailAddress" />
 
+            <TextView
+                style="@style/BoldText"
+                android:layout_marginTop="12dp"
+                android:labelFor="@id/etPassword"
+                android:text="@string/login_password" />
+
+            <!-- textPassword shows dots instead of the letters -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPassword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginTop="12dp"
-                android:hint="Password"
+                style="@style/FormBox"
+                android:autofillHints="password"
+                android:hint="@string/login_password_hint"
                 android:inputType="textPassword" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSignIn"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
+                style="@style/ButtonBlue"
                 android:layout_marginTop="16dp"
-                android:text="Sign In" />
+                android:text="@string/login_sign_in" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRegister"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
-                android:text="Register" />
+                style="@style/ButtonText"
+                android:layout_marginTop="4dp"
+                android:text="@string/login_register" />
+        </LinearLayout>
+
+        <!-- 3. Demo buttons. The same weight makes them the same width -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/login_demo"
+            android:textColor="@color/deep_navy"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDemoStudent"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
-                android:text="Demo Student" />
+                style="@style/ButtonOutlined"
+                android:layout_width="0dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="@string/login_demo_student"
+                app:backgroundTint="@color/surface_white" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDemoAdmin"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
-                android:text="Demo JPPHB Admin" />
+                style="@style/ButtonOutlined"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/admin"
+                app:backgroundTint="@color/surface_white" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

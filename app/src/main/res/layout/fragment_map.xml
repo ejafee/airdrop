@@ -1,22 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- FrameLayout puts the chips and card on top of the map -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/canvas_bg">
 
+    <!-- 1. The map, filling the whole screen -->
     <org.osmdroid.views.MapView
         android:id="@+id/osmdroidMapView"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+    <!-- 2. Filter chips in a row that scrolls sideways -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:scrollbars="none"
+        android:layout_marginTop="24dp"
+        android:clipToPadding="false"
         android:paddingStart="16dp"
-        android:paddingEnd="16dp">
+        android:paddingEnd="16dp"
+        android:scrollbars="none">
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroupFilters"
@@ -26,42 +30,41 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipAllUm"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                style="@style/AirdropChip"
                 android:checked="true"
-                android:text="All UM" />
+                android:text="@string/map_filter_all_um" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFsktm"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="FSKTM" />
+                style="@style/AirdropChip"
+                android:text="@string/fsktm" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipCold"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Cold" />
+                style="@style/AirdropChip"
+                android:text="@string/water_cold"
+                app:chipIcon="@drawable/ic_cold"
+                app:chipIconTint="@color/chip_icon_cold" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipHot"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Hot" />
+                style="@style/AirdropChip"
+                android:text="@string/water_hot"
+                app:chipBackgroundColor="@color/chip_background_hot"
+                app:chipIcon="@drawable/ic_hot"
+                app:chipIconTint="@color/chip_icon_hot" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipAmbient"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Ambient" />
+                style="@style/AirdropChip"
+                android:text="@string/water_ambient"
+                app:chipBackgroundColor="@color/chip_background_ambient"
+                app:chipIcon="@drawable/ic_ambient"
+                app:chipIconTint="@color/chip_icon_ambient" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
+    <!-- 3. White preview card at the bottom -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardFsktmPreview"
         android:layout_width="match_parent"
@@ -70,46 +73,121 @@
         android:layout_margin="16dp"
         app:cardBackgroundColor="@color/surface_white"
         app:cardCornerRadius="22dp"
-        app:cardElevation="6dp">
+        app:cardElevation="4dp">
 
+        <!-- The card has two rows, one under the other -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="12dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="FSKTM Pilot Faculty (4 Dispensers)"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvPreviewBottles"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="1,240 bottles saved"
-                android:textColor="@color/primary_blue"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/tvPreviewVerified"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Verified 12m ago"
-                android:textColor="@color/text_muted"
-                android:textSize="12sp" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnOpenFsktmDetail"
+            <!-- Row 1: photo on the left, text on the right -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
-                android:text="Open FSKTM Dispensers" />
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Placeholder icon until we have a real dispenser photo -->
+                <ImageView
+                    android:id="@+id/ivPreviewPhoto"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_photo"
+                    android:contentDescription="@string/map_preview_photo"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_photo" />
+
+                <!-- weight 1 = use the space that is left -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/CardTitle"
+                        android:text="@string/map_preview_title" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvPreviewStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_status_working"
+                            android:paddingStart="8dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="2dp"
+                            android:text="@string/status_working"
+                            android:textColor="@color/status_working"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvPreviewVerified"
+                            style="@style/SmallText"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/map_preview_verified" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvPreviewBottles"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/map_preview_bottles"
+                        android:textColor="@color/primary_blue"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Row 2: water type icons on the left, button on the right -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@string/water_cold"
+                    android:src="@drawable/ic_cold" />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/water_hot"
+                    android:src="@drawable/ic_hot" />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/water_ambient"
+                    android:src="@drawable/ic_ambient" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOpenFsktmDetail"
+                    style="@style/ButtonBlue"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:text="@string/map_open_fsktm" />
+            </LinearLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 </FrameLayout>

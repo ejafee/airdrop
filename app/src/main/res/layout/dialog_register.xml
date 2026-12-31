@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Create account screen. Same look as fragment_login.xml -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_sky_gradient"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp">
+
+        <!-- 1. Same water drop as Login, with a heading -->
+        <ImageView
+            style="@style/LogoCircle"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/register_title"
+            android:textColor="@color/deep_navy"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <!-- 2. White card with the form -->
+        <LinearLayout
+            style="@style/CardBox"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                style="@style/BoldText"
+                android:labelFor="@id/etRegisterName"
+                android:text="@string/register_name" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etRegisterName"
+                style="@style/FormBox"
+                android:autofillHints="personName"
+                android:hint="@string/register_name_hint"
+                android:inputType="textPersonName" />
+
+            <TextView
+                style="@style/BoldText"
+                android:layout_marginTop="12dp"
+                android:labelFor="@id/etRegisterEmail"
+                android:text="@string/login_email" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etRegisterEmail"
+                style="@style/FormBox"
+                android:autofillHints="emailAddress"
+                android:hint="@string/login_email_hint"
+                android:inputType="textEmailAddress" />
+
+            <TextView
+                style="@style/BoldText"
+                android:layout_marginTop="12dp"
+                android:labelFor="@id/etRegisterPassword"
+                android:text="@string/login_password" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etRegisterPassword"
+                style="@style/FormBox"
+                android:autofillHints="newPassword"
+                android:hint="@string/register_password_hint"
+                android:inputType="textPassword" />
+
+            <TextView
+                style="@style/BoldText"
+                android:layout_marginTop="12dp"
+                android:labelFor="@id/etRegisterFaculty"
+                android:text="@string/faculty" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etRegisterFaculty"
+                style="@style/FormBox"
+                android:importantForAutofill="no"
+                android:hint="@string/register_faculty_hint"
+                android:inputType="textCapCharacters" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCreateAccount"
+                style="@style/ButtonBlue"
+                android:layout_marginTop="16dp"
+                android:text="@string/register_create" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBackToSignIn"
+                style="@style/ButtonText"
+                android:layout_marginTop="4dp"
+                android:text="@string/register_back" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,32 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One row in the Refill Log. The Badges tab uses this row too. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
-    android:background="@drawable/bg_card_rounded"
-    android:padding="12dp"
-    android:layout_marginBottom="8dp">
+    style="@style/ListRow">
+
+    <ImageView
+        style="@style/RowIcon"
+        android:importantForAccessibility="no" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
         <TextView
             android:id="@+id/tvCheckInTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/text_primary"
-            android:textStyle="bold" />
+            style="@style/BoldText" />
 
         <TextView
             android:id="@+id/tvCheckInTime"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/text_muted"
-            android:textSize="12sp" />
+            style="@style/SmallText" />
     </LinearLayout>
 
     <TextView
@@ -34,5 +29,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/primary_blue"
+        android:textSize="14sp"
         android:textStyle="bold" />
 </LinearLayout>
