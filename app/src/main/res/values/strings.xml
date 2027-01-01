@@ -16,8 +16,9 @@
 
     <!-- Map screen -->
     <string name="map_filter_all_um">All UM</string>
+    <string name="map_nearest">Nearest</string>
     <string name="map_preview_photo">Dispenser photo</string>
-    <string name="map_preview_title">FSKTM Pilot Faculty (4 Dispensers)</string>
+    <string name="map_preview_title">FSKTM Pilot Faculty</string>
     <string name="map_preview_verified">Verified 12m ago</string>
     <string name="map_preview_bottles">1,240 bottles saved</string>
     <string name="map_open_fsktm">Open FSKTM Dispensers</string>
@@ -38,6 +39,7 @@
     <string name="report_mode_fault">Report Fault</string>
     <string name="report_mode_add">Add Dispenser</string>
     <string name="report_pin_hint">Drag pin to exact dispenser spot</string>
+    <string name="report_pin_coords_default">Pin: 3.12825, 101.65055</string>
     <string name="report_location_title">Location Details</string>
     <string name="report_block_floor">Block &amp; Floor</string>
     <string name="report_block_floor_hint">e.g. Block A, L1</string>
@@ -93,7 +95,12 @@
     <string name="checkin_250ml">250ml</string>
     <string name="checkin_500ml">500ml</string>
     <string name="checkin_1l">1L</string>
-    <string name="checkin_confirm">Confirm Check-In (500ml)</string>
+    <string name="checkin_confirm">Confirm 500ml Refill</string>
+    <string name="checkin_confirm_dynamic">Confirm %1$s Refill</string>
+    <string name="checkin_scan_offline">Scan unavailable offline, select volume manually.</string>
+    <string name="checkin_scan_reading">Reading bottle size…</string>
+    <string name="checkin_scan_failed">Could not read bottle size. Select volume manually.</string>
+    <string name="panorama_empty_message">No 360 room photo available yet</string>
 
     <!-- Login screen -->
     <string name="login_slogan">Find water. Save bottles.</string>

@@ -133,7 +133,7 @@ final class ImpactAdapters {
             LeaderboardRow item = items.get(position);
             row.text(R.id.tvRank).setText(String.valueOf(item.rank));
             row.text(R.id.tvLeaderName).setText(item.name);
-            row.text(R.id.tvLeaderScore).setText(item.score);
+            row.text(R.id.tvLeaderScore).setText(item.isHeading() ? "" : item.score);
         }
     }
 }

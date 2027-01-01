@@ -24,33 +24,57 @@
       box-shadow: 0 2px 10px rgba(0, 28, 56, 0.18);
       white-space: nowrap;
     }
+    #emptyState {
+      display: none; position: absolute; inset: 0;
+      align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+      color: #E2E8F0; font-size: 14px; font-weight: 600; line-height: 1.4;
+      background: #001C38;
+    }
   </style>
 </head>
 <body>
   <div id="viewport">
     <div id="panoStrip"></div>
-    <div id="badge">FSKTM 360 Preview</div>
+    <div id="emptyState">No 360 room photo available yet</div>
+    <div id="badge">360 Room View</div>
     <div id="hint">Drag left or right to look around (360)</div>
   </div>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var imgName = params.get("img") || "fsktm_1.jpg";
-      var title = params.get("title") || "FSKTM Dispenser Corridor";
+      var rawImg = params.get("img");
+      var imgName = rawImg ? rawImg.trim() : "";
+      var title = params.get("title") || "360 Room View";
       var haov = parseInt(params.get("haov") || "360", 10);
 
+      var strip = document.getElementById("panoStrip");
+      var hint = document.getElementById("hint");
+      var emptyState = document.getElementById("emptyState");
+      var viewport = document.getElementById("viewport");
+
       document.getElementById("badge").textContent = title;
-      if (haov < 360) {
-        document.getElementById("hint").textContent = "Drag left or right to look around (" + haov + " deg)";
+
+      function showEmptyState(message) {
+        strip.style.display = "none";
+        hint.style.display = "none";
+        emptyState.textContent = message || "No 360 room photo available yet";
+        emptyState.style.display = "flex";
+        viewport.style.cursor = "default";
       }
 
-      var strip = document.getElementById("panoStrip");
-      var viewport = document.getElementById("viewport");
-      var imgSrc = imgName.indexOf("http") === 0 || imgName.indexOf("file:") === 0 || imgName.indexOf("content:") === 0
-        ? imgName : imgName;
+      if (!imgName) {
+        showEmptyState("No 360 room photo available yet");
+        return;
+      }
+
+      if (haov < 360) {
+        hint.textContent = "Drag left or right to look around (" + haov + " deg)";
+      }
 
       var copies = haov >= 360 ? 3 : 1;
       var loaded = 0;
+      var failed = false;
       var singleWidth = 0;
       var offsetX = 0;
       var dragging = false;
@@ -70,9 +94,10 @@
 
       for (var i = 0; i < copies; i++) {
         var img = document.createElement("img");
-        img.src = imgSrc;
+        img.src = imgName;
         img.alt = title;
         img.onload = function () {
+          if (failed) return;
           loaded++;
           if (loaded === copies) {
             singleWidth = this.getBoundingClientRect().width || viewport.clientWidth * 2;
@@ -80,12 +105,16 @@
             applyTransform();
           }
         };
+        img.onerror = function () {
+          failed = true;
+          showEmptyState("No 360 room photo available yet");
+        };
         strip.appendChild(img);
       }
 
-      function onStart(x) { dragging = true; lastX = x; }
+      function onStart(x) { if (!failed) { dragging = true; lastX = x; } }
       function onMove(x) {
-        if (!dragging) return;
+        if (!dragging || failed) return;
         offsetX += (x - lastX) * 1.15;
         lastX = x;
         applyTransform();

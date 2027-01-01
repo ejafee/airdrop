@@ -10,6 +10,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.location.Location;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,15 +22,18 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.chip.Chip;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import my.edu.um.fsktm.airdrop.R;
 import my.edu.um.fsktm.airdrop.model.DispenserEntity;
+import my.edu.um.fsktm.airdrop.ui.report.LocationFinder;
 import org.osmdroid.config.Configuration;
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.util.BoundingBox;
@@ -42,131 +46,219 @@ import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay;
 
 public class MapFragment extends Fragment {
 
+    private static final GeoPoint FSKTM_CENTER = new GeoPoint(3.12825, 101.65055);
+    private static final GeoPoint UM_CENTER = new GeoPoint(3.1209, 101.6538);
+
     private MapView map;
     private MapViewModel viewModel;
     private MyLocationNewOverlay myLocation;
-    private final List<Marker> markers = new ArrayList<>();   // pins now on the map
+    private final List<Marker> markers = new ArrayList<>();
 
-    // Shows the "Allow location?" popup and receives the answer
+    private Chip chipAll;
+    private Chip chipFsktm;
+    private Chip chipCold;
+    private Chip chipHot;
+    private Chip chipAmbient;
+
+    private Toast activeToast;
+    private Runnable pendingPermissionPrompt;
+    private boolean userRequestedNearest = false;
+
     private final ActivityResultLauncher<String[]> askLocation = registerForActivityResult(
             new ActivityResultContracts.RequestMultiplePermissions(), answers -> {
                 if (answers.containsValue(true)) {
                     showMyLocation();
-                } else if (map != null) {
-                    map.getController().animateTo(new GeoPoint(3.12825, 101.65055)); // go to FSKTM
+                    if (userRequestedNearest) {
+                        userRequestedNearest = false;
+                        locateNearestDispenser(true);
+                    }
+                } else {
+                    userRequestedNearest = false;
+                    if (map != null) {
+                        map.getController().animateTo(FSKTM_CENTER);
+                    }
                 }
             });
 
-    // Runs when the screen is first built
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        // Set up the map library BEFORE the map is created
         Context app = requireContext().getApplicationContext();
         Configuration.getInstance().load(app, app.getSharedPreferences("osmdroid", Context.MODE_PRIVATE));
-        Configuration.getInstance().setUserAgentValue(app.getPackageName()); // tells the map server who we are
+        Configuration.getInstance().setUserAgentValue(app.getPackageName());
         return inflater.inflate(R.layout.fragment_map, container, false);
     }
 
-    // Runs after the screen exists, so we can connect things to it
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         map = view.findViewById(R.id.osmdroidMapView);
-        map.setTileSource(TileSourceFactory.MAPNIK);   // the map pictures; viewed areas are saved
-        map.setMultiTouchControls(true);               // pinch to zoom
+        map.setTileSource(TileSourceFactory.MAPNIK);
+        map.setMultiTouchControls(true);
         map.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.NEVER);
         map.setMinZoomLevel(15.0);
-        map.setScrollableAreaLimitDouble(new BoundingBox(3.140, 101.670, 3.110, 101.642)); // UM area
+        map.setScrollableAreaLimitDouble(new BoundingBox(3.140, 101.670, 3.110, 101.642));
         map.getController().setZoom(16.0);
-        map.getController().setCenter(new GeoPoint(3.1209, 101.6538));
+        map.getController().setCenter(UM_CENTER);
 
         viewModel = new ViewModelProvider(this).get(MapViewModel.class);
 
-        // The row that holds the filter buttons
-        View chipBar = (View) view.findViewById(R.id.chipGroupFilters).getParent();
-        // Remember its original gap from the top
-        int originalTop = ((ViewGroup.MarginLayoutParams) chipBar.getLayoutParams()).topMargin;
-        // "Insets" = the screen areas covered by system bars
-        ViewCompat.setOnApplyWindowInsetsListener(chipBar, (bar, insets) -> {
-            int statusBar = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
-            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) bar.getLayoutParams();
-            params.topMargin = originalTop + statusBar;   // original gap + bar height
-            bar.setLayoutParams(params);
-            return insets;
-        });
-        ViewCompat.requestApplyInsets(chipBar);   // ask the phone for the sizes now
+        View chipContainer = view.findViewById(R.id.filterChipContainer);
+        if (chipContainer != null) {
+            int origTop = chipContainer.getPaddingTop();
+            int origStart = chipContainer.getPaddingStart();
+            int origEnd = chipContainer.getPaddingEnd();
+            ViewCompat.setOnApplyWindowInsetsListener(chipContainer, (bar, insets) -> {
+                Insets safe = insets.getInsets(
+                        WindowInsetsCompat.Type.statusBars() | WindowInsetsCompat.Type.displayCutout());
+                bar.setPaddingRelative(origStart + safe.left, origTop + safe.top, origEnd + safe.right,
+                        bar.getPaddingBottom());
+                return insets;
+            });
+            ViewCompat.requestApplyInsets(chipContainer);
+        }
+
         setUpChips(view);
         view.findViewById(R.id.btnOpenFsktmDetail).setOnClickListener(v -> openFsktmDetail());
+        View btnNearest = view.findViewById(R.id.btnNearestDispenser);
+        if (btnNearest != null) {
+            btnNearest.setOnClickListener(v -> onNearestButtonClicked());
+        }
 
-        // "observe" = watch the noticeboard and react to changes
         viewModel.getVisibleDispensers().observe(getViewLifecycleOwner(), this::drawMarkers);
 
+        TextView previewTitle = view.findViewById(R.id.tvPreviewTitle);
+        TextView previewStatus = view.findViewById(R.id.tvPreviewStatus);
         TextView bottles = view.findViewById(R.id.tvPreviewBottles);
         TextView verified = view.findViewById(R.id.tvPreviewVerified);
         viewModel.getFsktmSummary().observe(getViewLifecycleOwner(), summary -> {
+            if (previewTitle != null) {
+                previewTitle.setText(summary.unitCount == 1
+                        ? "FSKTM Pilot Faculty (1 Dispenser)"
+                        : "FSKTM Pilot Faculty (" + summary.unitCount + " Dispensers)");
+            }
+            if (previewStatus != null) {
+                previewStatus.setText(summary.onlineCount + "/" + summary.unitCount + " Online");
+            }
             bottles.setText(summary.bottlesSaved + " bottles saved");
-            verified.setText("Verified " + timeAgo(summary.lastVerifiedAt));
+            verified.setText("Verified " + MapViewModel.formatTimeAgo(
+                    summary.lastVerifiedAt, System.currentTimeMillis()));
         });
 
         if (hasLocationPermission()) {
             showMyLocation();
         } else {
-            // wait 0.7 seconds so the screen change can finish
-            view.postDelayed(() -> {
-                if (!isResumed()) return;   // only ask if the map is fully on screen
-                askLocation.launch(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,
-                        Manifest.permission.ACCESS_COARSE_LOCATION});
-            }, 700);
+            pendingPermissionPrompt = () -> {
+                pendingPermissionPrompt = null;
+                if (!isAdded() || !isResumed()) return;
+                askLocation.launch(new String[]{
+                        Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                });
+            };
+            view.postDelayed(pendingPermissionPrompt, 700);
         }
     }
 
-    private void setUpChips(View view) {
-        Chip all = view.findViewById(R.id.chipAllUm);
-        Chip fsktm = view.findViewById(R.id.chipFsktm);
-        Chip cold = view.findViewById(R.id.chipCold);
-        Chip hot = view.findViewById(R.id.chipHot);
-        Chip ambient = view.findViewById(R.id.chipAmbient);
-
-        Runnable apply = () -> viewModel.setFilters(fsktm.isChecked(), cold.isChecked(),
-                hot.isChecked(), ambient.isChecked());
-
-        // Only one of "All UM" and "FSKTM" can be on
-        all.setOnClickListener(v -> { all.setChecked(true); fsktm.setChecked(false); apply.run(); });
-        fsktm.setOnClickListener(v -> { fsktm.setChecked(true); all.setChecked(false); apply.run(); });
-        cold.setOnClickListener(v -> apply.run());
-        hot.setOnClickListener(v -> apply.run());
-        ambient.setOnClickListener(v -> apply.run());
-        apply.run();
+    @Override
+    public void onViewStateRestored(@Nullable Bundle savedInstanceState) {
+        super.onViewStateRestored(savedInstanceState);
+        // Reapply after Android restores chip checked state so markers match highlighted chips.
+        applyChipFilters();
     }
 
-    // Remove old pins, then draw the filtered ones
+    private void setUpChips(View view) {
+        chipAll = view.findViewById(R.id.chipAllUm);
+        chipFsktm = view.findViewById(R.id.chipFsktm);
+        chipCold = view.findViewById(R.id.chipCold);
+        chipHot = view.findViewById(R.id.chipHot);
+        chipAmbient = view.findViewById(R.id.chipAmbient);
+
+        chipAll.setOnClickListener(v -> {
+            chipAll.setChecked(true);
+            chipFsktm.setChecked(false);
+            applyChipFilters();
+        });
+        chipFsktm.setOnClickListener(v -> {
+            chipFsktm.setChecked(true);
+            chipAll.setChecked(false);
+            applyChipFilters();
+        });
+        chipCold.setOnClickListener(v -> applyChipFilters());
+        chipHot.setOnClickListener(v -> applyChipFilters());
+        chipAmbient.setOnClickListener(v -> applyChipFilters());
+        applyChipFilters();
+    }
+
+    private void applyChipFilters() {
+        if (viewModel == null || chipAll == null || chipFsktm == null
+                || chipCold == null || chipHot == null || chipAmbient == null) {
+            return;
+        }
+        if (chipFsktm.isChecked() && chipAll.isChecked()) {
+            chipAll.setChecked(false);
+        } else if (!chipFsktm.isChecked() && !chipAll.isChecked()) {
+            chipAll.setChecked(true);
+        }
+        viewModel.setFilters(chipFsktm.isChecked(), chipCold.isChecked(),
+                chipHot.isChecked(), chipAmbient.isChecked());
+    }
+
     private void drawMarkers(List<DispenserEntity> list) {
+        if (map == null) return;
         map.getOverlays().removeAll(markers);
         markers.clear();
 
         int fsktmCount = 0;
-        double latSum = 0, lngSum = 0;
+        double latSum = 0;
+        double lngSum = 0;
 
         for (DispenserEntity d : list) {
-            if ("FSKTM".equalsIgnoreCase(d.faculty)) {   // group FSKTM into one bubble
+            if ("FSKTM".equalsIgnoreCase(d.faculty)) {
                 fsktmCount++;
                 latSum += d.latitude;
                 lngSum += d.longitude;
             } else {
-                addMarker(d.latitude, d.longitude, d.name, dotIcon());
+                Marker pin = addMarker(d.latitude, d.longitude, d.name, dotIcon());
+                pin.setSnippet(buildDispenserSnippet(d));
+                pin.setOnMarkerClickListener((marker, mapView) -> {
+                    showDispenserDetailsDialog(d);
+                    return true;
+                });
             }
         }
 
-        if (fsktmCount > 0) {   // place the bubble in the middle of the FSKTM units
-            Marker bubble = addMarker(latSum / fsktmCount, lngSum / fsktmCount, "FSKTM",
-                    bubbleIcon("FSKTM (" + fsktmCount + " units)"));
+        if (fsktmCount > 0) {
+            String label = fsktmCount == 1
+                    ? "FSKTM (1 unit)"
+                    : "FSKTM (" + fsktmCount + " units)";
+            Marker bubble = addMarker(latSum / fsktmCount, lngSum / fsktmCount, "FSKTM", bubbleIcon(label));
             bubble.setOnMarkerClickListener((marker, mapView) -> {
                 openFsktmDetail();
-                return true;   // true = we handled the tap
+                return true;
             });
         }
-        map.invalidate();   // redraw the map
+        map.invalidate();
+    }
+
+    private String buildDispenserSnippet(DispenserEntity d) {
+        String location = MapViewModel.joinLocation(d.block, d.floor);
+        String header = location.isEmpty() ? d.faculty : d.faculty + " · " + location;
+        String verified = MapViewModel.formatTimeAgo(d.lastVerifiedAt, System.currentTimeMillis());
+        return header
+                + "\nStatus: " + MapViewModel.formatStatusLabel(d.status)
+                + "\nWater: " + MapViewModel.formatWaterTypes(d)
+                + "\nBottles saved: " + d.bottlesSavedCount
+                + "\nVerified: " + verified;
+    }
+
+    private void showDispenserDetailsDialog(DispenserEntity d) {
+        if (!isAdded() || !isResumed()) return;
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(d.name)
+                .setMessage(buildDispenserSnippet(d))
+                .setPositiveButton("Close", null)
+                .show();
     }
 
     private Marker addMarker(double lat, double lng, String title, Drawable icon) {
@@ -180,9 +272,8 @@ public class MapFragment extends Fragment {
         return marker;
     }
 
-    // A light-blue circle with a white border
     private Drawable dotIcon() {
-        float dp = getResources().getDisplayMetrics().density;  // keeps size right on any screen
+        float dp = getResources().getDisplayMetrics().density;
         GradientDrawable dot = new GradientDrawable();
         dot.setShape(GradientDrawable.OVAL);
         dot.setColor(Color.parseColor("#4DA3FF"));
@@ -191,7 +282,6 @@ public class MapFragment extends Fragment {
         return dot;
     }
 
-    // Draws a blue pill with text inside
     private Drawable bubbleIcon(String text) {
         float dp = getResources().getDisplayMetrics().density;
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -200,7 +290,7 @@ public class MapFragment extends Fragment {
 
         int width = (int) (paint.measureText(text) + 28 * dp);
         int height = (int) (36 * dp);
-        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888); // blank picture
+        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
 
         paint.setColor(Color.parseColor("#0060A9"));
@@ -210,10 +300,75 @@ public class MapFragment extends Fragment {
         return new BitmapDrawable(getResources(), bitmap);
     }
 
-    // Temporary message. We replace this when the pop-up is built
     private void openFsktmDetail() {
-        if (getParentFragmentManager().findFragmentByTag("fsktm") != null) return; // already open
+        if (!isAdded() || getParentFragmentManager().findFragmentByTag("fsktm") != null) return;
         new FsktmDetailBottomSheet().show(getParentFragmentManager(), "fsktm");
+    }
+
+    private void onNearestButtonClicked() {
+        if (!hasLocationPermission()) {
+            userRequestedNearest = true;
+            askLocation.launch(new String[]{
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+            });
+            return;
+        }
+        showMyLocation();
+        locateNearestDispenser(true);
+    }
+
+    private void locateNearestDispenser(boolean animateAndFallback) {
+        if (!isAdded() || !isResumed() || map == null || viewModel == null) return;
+
+        double lat;
+        double lng;
+        boolean usedFallback = false;
+        if (myLocation != null && myLocation.getMyLocation() != null) {
+            lat = myLocation.getMyLocation().getLatitude();
+            lng = myLocation.getMyLocation().getLongitude();
+        } else {
+            Location last = LocationFinder.lastKnown(requireContext());
+            if (last != null) {
+                lat = last.getLatitude();
+                lng = last.getLongitude();
+            } else if (animateAndFallback) {
+                lat = FSKTM_CENTER.getLatitude();
+                lng = FSKTM_CENTER.getLongitude();
+                usedFallback = true;
+            } else {
+                return;
+            }
+        }
+
+        DispenserEntity nearest = viewModel.computeNearestDispenser(lat, lng);
+        if (nearest == null) {
+            showNearestToast("No working dispensers available yet.");
+            return;
+        }
+        if (animateAndFallback) {
+            map.getController().animateTo(new GeoPoint(nearest.latitude, nearest.longitude));
+        }
+        float[] dist = new float[1];
+        Location.distanceBetween(lat, lng, nearest.latitude, nearest.longitude, dist);
+        String msg = usedFallback
+                ? "Nearest to FSKTM: " + nearest.name
+                : "Nearest: " + nearest.name + " (~" + Math.round(dist[0]) + " m)";
+        showNearestToast(msg);
+    }
+
+    private void showNearestToast(String message) {
+        if (!isAdded() || !isResumed()) return;
+        cancelActiveToast();
+        activeToast = Toast.makeText(requireContext(), message, Toast.LENGTH_LONG);
+        activeToast.show();
+    }
+
+    private void cancelActiveToast() {
+        if (activeToast != null) {
+            activeToast.cancel();
+            activeToast = null;
+        }
     }
 
     private boolean hasLocationPermission() {
@@ -229,45 +384,51 @@ public class MapFragment extends Fragment {
         myLocation.enableMyLocation();
         map.getOverlays().add(myLocation);
 
-        // When GPS first finds you, say which dispenser is nearest
         MapView currentMap = map;
         myLocation.runOnFirstFix(() -> currentMap.post(() -> {
-            if (map != currentMap || myLocation == null || myLocation.getMyLocation() == null) return;
+            if (!isAdded() || !isResumed() || map != currentMap
+                    || myLocation == null || myLocation.getMyLocation() == null) {
+                return;
+            }
             DispenserEntity nearest = viewModel.computeNearestDispenser(
                     myLocation.getMyLocation().getLatitude(), myLocation.getMyLocation().getLongitude());
             if (nearest != null) {
-                Toast.makeText(requireContext(), "Nearest: " + nearest.name, Toast.LENGTH_LONG).show();
+                showNearestToast("Nearest: " + nearest.name);
             }
         }));
-    }
-
-    // Turns a timestamp into "12m ago"
-    private String timeAgo(long time) {
-        long minutes = Math.max(0, (System.currentTimeMillis() - time) / 60000);
-        if (minutes < 60) return minutes + "m ago";
-        if (minutes < 1440) return (minutes / 60) + "h ago";
-        return (minutes / 1440) + "d ago";
     }
 
     @Override
     public void onResume() {
         super.onResume();
         if (map != null) map.onResume();
+        applyChipFilters();
     }
 
     @Override
     public void onPause() {
-        if (map != null) map.onPause();   // save battery when hidden
+        cancelActiveToast();
+        if (map != null) map.onPause();
         super.onPause();
     }
 
-    // Clean up when the screen is closed
     @Override
     public void onDestroyView() {
+        cancelActiveToast();
+        View view = getView();
+        if (view != null && pendingPermissionPrompt != null) {
+            view.removeCallbacks(pendingPermissionPrompt);
+            pendingPermissionPrompt = null;
+        }
         if (myLocation != null) myLocation.disableMyLocation();
         if (map != null) map.onDetach();
         myLocation = null;
         map = null;
+        chipAll = null;
+        chipFsktm = null;
+        chipCold = null;
+        chipHot = null;
+        chipAmbient = null;
         markers.clear();
         super.onDestroyView();
     }

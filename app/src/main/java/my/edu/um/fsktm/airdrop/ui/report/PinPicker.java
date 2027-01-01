@@ -37,6 +37,7 @@ final class PinPicker {
     private final MapView map;
     private final DraggablePin pin;
     private final OnPinMoved listener;
+    private OnPinMoved dragPreviewListener;
 
     /** osmdroid reads its settings while a MapView is created, so call this before inflating the layout. */
     static void configure(Context context) {
@@ -79,6 +80,11 @@ final class PinPicker {
         map.getOverlays().add(new CopyrightOverlay(map.getContext())); // OpenStreetMap's licence asks for this
         map.getOverlays().add(pin);
         moveTo(latitude, longitude);
+    }
+
+    /** Optional callback fired continuously while dragging so UI can show live coordinates. */
+    void setOnPinDraggingListener(OnPinMoved dragPreviewListener) {
+        this.dragPreviewListener = dragPreviewListener;
     }
 
     /** Moves the pin and the map without telling the listener, for example after a GPS fix. */
@@ -131,6 +137,10 @@ final class PinPicker {
                         int x = (int) Math.max(0, Math.min(mapView.getWidth(), event.getX() + grabX));
                         int y = (int) Math.max(0, Math.min(mapView.getHeight(), event.getY() + grabY));
                         moveTo(mapView.getProjection().fromPixels(x, y));
+                        if (dragPreviewListener != null) {
+                            IGeoPoint pos = getPosition();
+                            dragPreviewListener.onPinMoved(pos.getLatitude(), pos.getLongitude());
+                        }
                     }
                     return dragging;
                 case MotionEvent.ACTION_UP:
