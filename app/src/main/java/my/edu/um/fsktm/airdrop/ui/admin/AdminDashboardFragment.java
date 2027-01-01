@@ -12,6 +12,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
@@ -21,6 +22,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavOptions;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import com.bumptech.glide.Glide;
 import com.google.android.material.button.MaterialButton;
@@ -30,6 +33,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import my.edu.um.fsktm.airdrop.R;
 import my.edu.um.fsktm.airdrop.databinding.FragmentAdminBinding;
 import my.edu.um.fsktm.airdrop.model.AiSummaryResult;
 import my.edu.um.fsktm.airdrop.model.Callback;
@@ -58,6 +62,7 @@ public class AdminDashboardFragment extends Fragment {
     private boolean isAdminMode = false;
     private boolean updatingSwitch = false;
     private String lastSummarySignature = "";
+    private Toast activeToast;
 
     private ActivityResultLauncher<String> galleryPickerLauncher;
     private ActivityResultLauncher<Void> cameraPreviewLauncher;
@@ -118,11 +123,13 @@ public class AdminDashboardFragment extends Fragment {
         });
         binding.recyclerRepairTickets.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.recyclerRepairTickets.setNestedScrollingEnabled(false);
+        binding.recyclerRepairTickets.setItemAnimator(null);
         binding.recyclerRepairTickets.setAdapter(repairTicketAdapter);
 
         pendingPinAdapter = new PendingPinAdapter(this::handlePinReview);
         binding.recyclerPendingPins.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.recyclerPendingPins.setNestedScrollingEnabled(false);
+        binding.recyclerPendingPins.setItemAnimator(null);
         binding.recyclerPendingPins.setAdapter(pendingPinAdapter);
     }
 
@@ -130,11 +137,16 @@ public class AdminDashboardFragment extends Fragment {
         binding.switchDemoAdminRole.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (updatingSwitch) return;
             viewModel.toggleDemoAdminMode(isChecked);
-            Toast.makeText(
-                    requireContext(),
-                    isChecked ? "Switched to JPPHB Admin mode" : "Switched to Student Preview mode",
-                    Toast.LENGTH_SHORT
-            ).show();
+            showToast(isChecked ? "Switched to JPPHB Admin mode" : "Switched to Student Preview mode");
+        });
+
+        binding.btnSwitchAccount.setOnClickListener(v -> {
+            cancelToast();
+            viewModel.signOut();
+            NavOptions options = new NavOptions.Builder()
+                    .setPopUpTo(R.id.nav_graph, true)
+                    .build();
+            NavHostFragment.findNavController(this).navigate(R.id.loginFragment, null, options);
         });
 
         binding.btnRefreshAiSummary.setOnClickListener(v -> viewModel.refreshAiSummary(latestTickets));
@@ -145,13 +157,14 @@ public class AdminDashboardFragment extends Fragment {
 
         viewModel.getAllTickets().observe(getViewLifecycleOwner(), tickets -> {
             if (binding == null) return;
-            latestTickets = tickets != null ? tickets : new ArrayList<>();
+            latestTickets = viewModel.sortTicketsForQueue(tickets);
             int openCount = viewModel.computeOpenTicketsCount(latestTickets);
             String avgFix = viewModel.computeAvgFixTimeLabel(latestTickets);
 
             binding.tvOpenTicketsCount.setText(openCount + "\nOpen Tickets");
             binding.tvAvgFixTime.setText(avgFix + "\nAvg Fix");
             repairTicketAdapter.submitList(latestTickets);
+            binding.recyclerRepairTickets.requestLayout();
 
             String sig = buildTicketSignature(latestTickets);
             if (!sig.equals(lastSummarySignature)) {
@@ -165,6 +178,7 @@ public class AdminDashboardFragment extends Fragment {
             List<DispenserRequestEntity> list = requests != null ? requests : new ArrayList<>();
             binding.tvPendingPinsCount.setText(list.size() + "\nPending Pins");
             pendingPinAdapter.submitList(list);
+            binding.recyclerPendingPins.requestLayout();
         });
 
         viewModel.getIsSummarizing().observe(getViewLifecycleOwner(), summarizing -> {
@@ -183,8 +197,8 @@ public class AdminDashboardFragment extends Fragment {
         });
 
         viewModel.getStatusMessage().observe(getViewLifecycleOwner(), message -> {
-            if (message != null && !message.trim().isEmpty() && isAdded()) {
-                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+            if (message != null && !message.trim().isEmpty()) {
+                showToast(message);
             }
         });
     }
@@ -265,7 +279,7 @@ public class AdminDashboardFragment extends Fragment {
                     @Override
                     public void onSuccess(Void result) {
                         if (!isAdded()) return;
-                        Toast.makeText(requireContext(), "Assigned to " + techName, Toast.LENGTH_SHORT).show();
+                        showToast("Assigned to " + techName);
                         dialog.dismiss();
                     }
 
@@ -273,7 +287,7 @@ public class AdminDashboardFragment extends Fragment {
                     public void onError(String message) {
                         if (!isAdded()) return;
                         positive.setEnabled(true);
-                        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+                        showToast(message);
                     }
                 });
             });
@@ -318,9 +332,13 @@ public class AdminDashboardFragment extends Fragment {
         activeDialogNoteInput.setMinLines(2);
         container.addView(activeDialogNoteInput);
 
+        ScrollView scrollWrapper = new ScrollView(requireContext());
+        scrollWrapper.setFillViewport(true);
+        scrollWrapper.addView(container);
+
         activeResolveDialog = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Close Ticket (" + ticket.id + ")")
-                .setView(container)
+                .setView(scrollWrapper)
                 .setNegativeButton("Cancel", (d, w) -> clearResolveDialogRefs())
                 .setPositiveButton("Mark Resolved", null)
                 .create();
@@ -352,14 +370,14 @@ public class AdminDashboardFragment extends Fragment {
                     @Override
                     public void onSuccess(Void result) {
                         if (!isAdded()) return;
-                        Toast.makeText(requireContext(), "Ticket " + ticket.id + " marked resolved", Toast.LENGTH_SHORT).show();
+                        showToast("Ticket " + ticket.id + " marked resolved");
                         if (activeResolveDialog != null) activeResolveDialog.dismiss();
                     }
 
                     @Override
                     public void onError(String message) {
                         if (!isAdded()) return;
-                        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+                        showToast(message);
                         updateResolveButtonState();
                     }
                 });
@@ -399,7 +417,7 @@ public class AdminDashboardFragment extends Fragment {
                     .into(activeDialogPhotoPreview);
         }
         if (activeDialogPhotoStatus != null) {
-            activeDialogPhotoStatus.setText("Photo attached: " + new File(filePath).getName());
+            activeDialogPhotoStatus.setText("Post-repair photo attached (ready to submit)");
         }
         updateResolveButtonState();
     }
@@ -420,17 +438,13 @@ public class AdminDashboardFragment extends Fragment {
             @Override
             public void onSuccess(Void result) {
                 if (!isAdded()) return;
-                Toast.makeText(
-                        requireContext(),
-                        approve ? "Pin approved and added to map" : "Pin rejected",
-                        Toast.LENGTH_SHORT
-                ).show();
+                showToast(approve ? "Pin approved and added to map" : "Pin rejected");
             }
 
             @Override
             public void onError(String message) {
                 if (!isAdded()) return;
-                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+                showToast(message);
             }
         });
     }
@@ -500,8 +514,29 @@ public class AdminDashboardFragment extends Fragment {
         pendingResolveTicketId = null;
     }
 
+    private void showToast(String message) {
+        if (!isAdded() || !isResumed() || message == null || message.trim().isEmpty()) return;
+        cancelToast();
+        activeToast = Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT);
+        activeToast.show();
+    }
+
+    private void cancelToast() {
+        if (activeToast != null) {
+            activeToast.cancel();
+            activeToast = null;
+        }
+    }
+
+    @Override
+    public void onPause() {
+        cancelToast();
+        super.onPause();
+    }
+
     @Override
     public void onDestroyView() {
+        cancelToast();
         super.onDestroyView();
         binding = null;
     }

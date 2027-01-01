@@ -5,6 +5,8 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import my.edu.um.fsktm.airdrop.AirdropApp;
@@ -96,6 +98,28 @@ public class AdminViewModel extends AndroidViewModel {
         return LocalFallbackSummarizer.filterOpenTickets(tickets).size();
     }
 
+    public List<ReportTicketEntity> sortTicketsForQueue(List<ReportTicketEntity> tickets) {
+        List<ReportTicketEntity> sorted = new ArrayList<>();
+        if (tickets == null) return sorted;
+        for (ReportTicketEntity t : tickets) {
+            if (t != null) sorted.add(t);
+        }
+        sorted.sort(Comparator
+                .comparingInt((ReportTicketEntity t) -> "RESOLVED".equalsIgnoreCase(t.status) ? 1 : 0)
+                .thenComparingInt(t -> {
+                    if ("RESOLVED".equalsIgnoreCase(t.status)) return 0;
+                    String urgency = (t.urgencyLevel != null && !t.urgencyLevel.trim().isEmpty())
+                            ? t.urgencyLevel.trim().toUpperCase(Locale.ROOT)
+                            : LocalFallbackSummarizer.classifyUrgency(t);
+                    if ("URGENT".equals(urgency)) return 0;
+                    if ("MODERATE".equals(urgency)) return 1;
+                    return 2;
+                })
+                .thenComparingInt(t -> "RESOLVED".equalsIgnoreCase(t.status) ? 0 : -Math.max(1, t.priorityCount))
+                .thenComparingLong(t -> "RESOLVED".equalsIgnoreCase(t.status) ? -t.updatedAt : -t.createdAt));
+        return sorted;
+    }
+
     public String computeAvgFixTimeLabel(List<ReportTicketEntity> tickets) {
         if (tickets == null || tickets.isEmpty()) return "--";
         long totalDurationMs = 0L;
@@ -133,5 +157,9 @@ public class AdminViewModel extends AndroidViewModel {
 
     public void toggleDemoAdminMode(boolean isAdmin) {
         authRepository.toggleDemoAdminMode(isAdmin);
+    }
+
+    public void signOut() {
+        authRepository.signOut();
     }
 }
