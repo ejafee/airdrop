@@ -10,6 +10,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import java.util.UUID;
 import my.edu.um.fsktm.airdrop.data.local.AirdropDatabase;
+import my.edu.um.fsktm.airdrop.data.local.SeedDatabaseCallback;
 import my.edu.um.fsktm.airdrop.data.local.UserProfileDao;
 import my.edu.um.fsktm.airdrop.data.remote.FirebaseConfigGuard;
 import my.edu.um.fsktm.airdrop.data.remote.FirestoreHelper;
@@ -30,6 +31,7 @@ public class DefaultAuthRepository implements AuthRepository {
 
     private final Context appContext;
     private final SharedPreferences prefs;
+    private final AirdropDatabase database;
     private final UserProfileDao userProfileDao;
     private final FirestoreHelper firestoreHelper;
     private final MutableLiveData<UserProfileEntity> currentUserLive = new MutableLiveData<>();
@@ -41,6 +43,7 @@ public class DefaultAuthRepository implements AuthRepository {
     public DefaultAuthRepository(@NonNull Context context, @NonNull AirdropDatabase database) {
         this.appContext = context.getApplicationContext();
         this.prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        this.database = database;
         this.userProfileDao = database.userProfileDao();
         this.firestoreHelper = new FirestoreHelper(this.appContext);
         restoreInitialUser();
@@ -48,6 +51,7 @@ public class DefaultAuthRepository implements AuthRepository {
 
     private void restoreInitialUser() {
         AirdropDatabase.DATABASE_WRITE_EXECUTOR.execute(() -> {
+            SeedDatabaseCallback.seedIfNeeded(appContext, database);
             String savedUid = prefs.getString(KEY_CURRENT_UID, DEFAULT_DEMO_UID);
             if (SIGNED_OUT_SENTINEL.equals(savedUid)) {
                 currentUserLive.postValue(null);

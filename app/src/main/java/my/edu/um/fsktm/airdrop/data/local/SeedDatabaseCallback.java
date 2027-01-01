@@ -46,9 +46,7 @@ public class SeedDatabaseCallback extends RoomDatabase.Callback {
     public static synchronized void seedIfNeeded(@NonNull Context context, @NonNull AirdropDatabase database) {
         SharedPreferences prefs = context.getApplicationContext()
                 .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        if (prefs.getBoolean(KEY_SEEDED, false) && database.dispenserDao().countSync() > 0) {
-            return;
-        }
+        boolean alreadySeeded = prefs.getBoolean(KEY_SEEDED, false) && database.dispenserDao().countSync() > 0;
         try (InputStream is = context.getApplicationContext().getAssets().open(SEED_ASSET_FILE);
              InputStreamReader reader = new InputStreamReader(is, StandardCharsets.UTF_8)) {
             Gson gson = new Gson();
@@ -58,25 +56,31 @@ public class SeedDatabaseCallback extends RoomDatabase.Callback {
                 return;
             }
             database.runInTransaction(() -> {
-                if (root.containsKey("dispensers") && database.dispenserDao().countSync() == 0) {
-                    Type listType = new TypeToken<List<DispenserEntity>>() {}.getType();
-                    List<DispenserEntity> dispensers = gson.fromJson(gson.toJson(root.get("dispensers")), listType);
-                    if (dispensers != null && !dispensers.isEmpty()) {
-                        database.dispenserDao().upsertAll(dispensers);
+                if (!alreadySeeded) {
+                    if (root.containsKey("dispensers") && database.dispenserDao().countSync() == 0) {
+                        Type listType = new TypeToken<List<DispenserEntity>>() {}.getType();
+                        List<DispenserEntity> dispensers = gson.fromJson(gson.toJson(root.get("dispensers")), listType);
+                        if (dispensers != null && !dispensers.isEmpty()) {
+                            database.dispenserDao().upsertAll(dispensers);
+                        }
+                    }
+                    if (root.containsKey("tickets") && database.ticketDao().countSync() == 0) {
+                        Type listType = new TypeToken<List<ReportTicketEntity>>() {}.getType();
+                        List<ReportTicketEntity> tickets = gson.fromJson(gson.toJson(root.get("tickets")), listType);
+                        if (tickets != null && !tickets.isEmpty()) {
+                            database.ticketDao().upsertAll(tickets);
+                        }
                     }
                 }
-                if (root.containsKey("tickets") && database.ticketDao().countSync() == 0) {
-                    Type listType = new TypeToken<List<ReportTicketEntity>>() {}.getType();
-                    List<ReportTicketEntity> tickets = gson.fromJson(gson.toJson(root.get("tickets")), listType);
-                    if (tickets != null && !tickets.isEmpty()) {
-                        database.ticketDao().upsertAll(tickets);
-                    }
-                }
-                if (root.containsKey("users") && database.userProfileDao().countSync() == 0) {
+                if (root.containsKey("users")) {
                     Type listType = new TypeToken<List<UserProfileEntity>>() {}.getType();
                     List<UserProfileEntity> users = gson.fromJson(gson.toJson(root.get("users")), listType);
-                    if (users != null && !users.isEmpty()) {
-                        database.userProfileDao().upsertAll(users);
+                    if (users != null) {
+                        for (UserProfileEntity seedUser : users) {
+                            if (seedUser != null && database.userProfileDao().getUserSync(seedUser.uid) == null) {
+                                database.userProfileDao().upsert(seedUser);
+                            }
+                        }
                     }
                 }
             });
