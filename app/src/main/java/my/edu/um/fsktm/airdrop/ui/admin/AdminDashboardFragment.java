@@ -40,6 +40,7 @@ import my.edu.um.fsktm.airdrop.model.Callback;
 import my.edu.um.fsktm.airdrop.model.DispenserRequestEntity;
 import my.edu.um.fsktm.airdrop.model.ReportTicketEntity;
 import my.edu.um.fsktm.airdrop.model.UserProfileEntity;
+import my.edu.um.fsktm.airdrop.ui.report.LayoutTools;
 
 /**
  * Module 5 Admin / JPPHB Dashboard (FR 5.1, FR 5.2, FR 5.3) with live Module 3 AI summary
@@ -102,6 +103,7 @@ public class AdminDashboardFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        LayoutTools.padForStatusBar(binding.adminHeader);
         viewModel = new ViewModelProvider(this).get(AdminViewModel.class);
 
         setupRecyclerViews();
