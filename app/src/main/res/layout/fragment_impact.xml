@@ -105,13 +105,17 @@
                 android:text="@string/impact_tab_leaderboard" />
         </com.google.android.material.tabs.TabLayout>
 
-        <!-- 3. The list takes all the height that is left -->
+        <!-- 3. The list takes all the height that is left, with bottom clearance for the + button -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerImpactContent"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:padding="16dp" />
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="96dp" />
     </LinearLayout>
 
     <!-- 4. Round + button in the bottom right corner -->

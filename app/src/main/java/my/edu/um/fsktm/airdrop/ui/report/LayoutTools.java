@@ -70,21 +70,28 @@ public final class LayoutTools {
         ViewCompat.requestApplyInsets(view);
     }
 
-    /** Same, and also keeps the text box being typed in above the keyboard. */
+    /** Same, plus landscape side/cutout insets and extra clearance above the soft keyboard. */
     static void padForStatusBarAndKeyboard(View scroller) {
+        int left = scroller.getPaddingLeft();
         int top = scroller.getPaddingTop();
+        int right = scroller.getPaddingRight();
         int bottom = scroller.getPaddingBottom();
+        int extraPx = Math.round(16 * scroller.getResources().getDisplayMetrics().density);
         ViewCompat.setOnApplyWindowInsetsListener(scroller, (v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+            Insets safe = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             Insets keyboard = insets.getInsets(WindowInsetsCompat.Type.ime());
             int[] position = new int[2];
             v.getLocationInWindow(position);
-            int spaceBelow = v.getRootView().getHeight() - position[1] - v.getHeight(); // the navigation bar
-            v.setPadding(v.getPaddingLeft(), top + bars.top, v.getPaddingRight(),
-                    bottom + Math.max(0, keyboard.bottom - spaceBelow));
+            int spaceBelow = Math.max(0, v.getRootView().getHeight() - position[1] - v.getHeight());
+            int imePadding = keyboard.bottom > 0
+                    ? Math.max(0, keyboard.bottom - spaceBelow) + extraPx
+                    : 0;
+            v.setPadding(left + safe.left, top + safe.top, right + safe.right, bottom + imePadding);
             View focused = v.findFocus();
             if (keyboard.bottom > 0 && focused != null) {
-                v.post(() -> focused.requestRectangleOnScreen(new Rect(0, 0, focused.getWidth(), focused.getHeight())));
+                v.post(() -> focused.requestRectangleOnScreen(
+                        new Rect(0, 0, focused.getWidth(), focused.getHeight() + extraPx), false));
             }
             return insets;
         });

@@ -1,5 +1,6 @@
 package my.edu.um.fsktm.airdrop.ui.report;
 
+import android.graphics.Rect;
 import android.location.Location;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -24,6 +25,7 @@ import com.google.android.material.chip.ChipGroup;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import my.edu.um.fsktm.airdrop.R;
 import my.edu.um.fsktm.airdrop.model.DispenserEntity;
 import my.edu.um.fsktm.airdrop.ui.report.ReportViewModel.Mode;
@@ -43,6 +45,7 @@ public class ReportFragment extends Fragment {
             file -> viewModel.setPanoramaPath(file.getPath()));
 
     private PinPicker pin;
+    private TextView pinCoordinates;
     private Spinner faculty;
     private TextView blockFloor;
     private ChipGroup categories;
@@ -98,16 +101,40 @@ public class ReportFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         LayoutTools.padForStatusBarAndKeyboard(view);
+        pinCoordinates = view.findViewById(R.id.tvPinCoordinates);
         pin = new PinPicker(view.findViewById(R.id.osmdroidPinPicker),
-                viewModel.getLatitude(), viewModel.getLongitude(), viewModel::placePin);
+                viewModel.getLatitude(), viewModel.getLongitude(), (lat, lng) -> {
+                    viewModel.placePin(lat, lng);
+                    updatePinCoordinates(lat, lng);
+                });
+        pin.setOnPinDraggingListener(this::updatePinCoordinates);
+        updatePinCoordinates(viewModel.getLatitude(), viewModel.getLongitude());
         blockFloor = view.findViewById(R.id.etBlockFloor);
         description = view.findViewById(R.id.etDescription);
+        keepVisibleOnFocus(blockFloor);
+        keepVisibleOnFocus(description);
         setUpFaculty(view);
         setUpCategories(view);
         setUpPhoto(view);
         setUpModes(view);
         setUpTracker(view);
         setUpSending(view);
+    }
+
+    private void updatePinCoordinates(double lat, double lng) {
+        if (pinCoordinates != null) {
+            pinCoordinates.setText(String.format(Locale.US, "Pin: %.5f, %.5f", lat, lng));
+        }
+    }
+
+    private void keepVisibleOnFocus(View field) {
+        int extraPx = Math.round(24 * getResources().getDisplayMetrics().density);
+        field.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                v.postDelayed(() -> v.requestRectangleOnScreen(
+                        new Rect(0, 0, v.getWidth(), v.getHeight() + extraPx), false), 150);
+            }
+        });
     }
 
     private void setUpFaculty(View view) {
@@ -210,6 +237,7 @@ public class ReportFragment extends Fragment {
                 blockFloor.setText("");
                 description.setText("");
                 pin.moveTo(viewModel.getLatitude(), viewModel.getLongitude());
+                updatePinCoordinates(viewModel.getLatitude(), viewModel.getLongitude());
                 addDispenser.refresh();
             }
         });
@@ -227,6 +255,9 @@ public class ReportFragment extends Fragment {
 
     private void movePinTo(Location fix) {
         boolean accepted = viewModel.offerGpsFix(fix.getLatitude(), fix.getLongitude());
-        if (accepted) pin.moveTo(fix.getLatitude(), fix.getLongitude());
+        if (accepted) {
+            pin.moveTo(fix.getLatitude(), fix.getLongitude());
+            updatePinCoordinates(fix.getLatitude(), fix.getLongitude());
+        }
     }
 }
