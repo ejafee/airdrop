@@ -48,7 +48,7 @@ public class FsktmUnitAdapter extends RecyclerView.Adapter<FsktmUnitAdapter.Row>
     public void onBindViewHolder(@NonNull Row row, int position) {
         DispenserEntity unit = units.get(position);
         row.name.setText(unit.name);
-        row.meta.setText(unit.block + ", " + unit.floor);
+        row.meta.setText(MapViewModel.joinLocation(unit.block, unit.floor));
         row.itemView.setAlpha(unit.id.equals(selectedId) ? 1f : 0.55f); // fade unselected rows
         row.itemView.setOnClickListener(v -> listener.onClick(unit));
     }
