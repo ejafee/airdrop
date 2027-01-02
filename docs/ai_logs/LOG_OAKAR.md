@@ -2,7 +2,7 @@
 
 | Member | Date | AI Tool | Prompt / Task Summary | Output Used | Human Verification & Fixes |
 |---|---|---|---|---|---|
-| Thet Htun Oakar | 27 Dec 2026 | Claude Code (Claude Opus 5.6) | Gave the AI agent the full text of `docs/prompts/PROMPT_4_OAKAR_REPORT_IMPACT.md` and the repo link, and asked it to build Module 2 (fault report, helpdesk tracker), the FR 1.4 Add Dispenser form and Module 4 (check-in, impact tracker) | All Java in `ui/report/` and `ui/impact/` (24 files) and this log were written by the AI | **TO BE COMPLETED BY OAKAR.** No human check is recorded yet. The section below lists what the AI agent tested. It does not count as human verification. |
+| Thet Htun Oakar | 27 Dec 2026 | Claude Code (Claude Opus 5.6) | Gave the AI agent the full text of `docs/prompts/PROMPT_4_OAKAR_REPORT_IMPACT.md` and the repo link, and asked for step-by-step guiding to build Module 2 (fault report, helpdesk tracker), the FR 1.4 Add Dispenser form and Module 4 (check-in, impact tracker) | All Java in `ui/report/` and `ui/impact/` (24 files) and this log were written by the AI | **TO BE COMPLETED BY OAKAR.** No human check is recorded yet. The section below lists what the AI agent tested. It does not count as human verification. |
 
 ## Tested by the AI agent (not human verification)
 - `assembleDebug` succeeds. 108 unit and screen tests pass. They are kept outside the repo, because the test folders belong to Kang Shi.
